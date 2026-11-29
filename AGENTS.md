@@ -9,7 +9,7 @@
 - `code/outputs/` 是重算生成目录，不提交，也不手工编辑。
 - `report/main.tex`、`report/report_values.tex`、`report/figures/` 和报告源码随仓库同步；`report/main.pdf` 是本地编译产物，由 Git 忽略。
 - `report/figures/code/` 是绘图源码快照；修改绘图后必须运行复现脚本同步。
-- `demo/` 是 Three.js 静态演示；`demo/public/data/`、`demo/node_modules/`、`demo/dist/` 为生成物，不提交，数据由 `demo/scripts/export_data.py` 重建。
+- `demo/` 是 Three.js 静态演示；`demo/public/data/`、`demo/node_modules/`、`demo/dist/`、`demo/dist-single/`、`demo/.generated/` 均为生成物，不提交，数据由 `demo/scripts/export_data.py` 重建。
 - 不在源码、配置或文档中写入个人绝对目录。字体通过 `LOCALAPPDATA` 环境变量定位，并提供 Fandol 回退。
 
 ## 开发环境与编辑器
@@ -76,6 +76,26 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 4. 报告数值只能来自已归档的 `report/report_values.tex`；它由数值程序生成，重算后通过图件复现脚本刷新。
 5. 修改 `plotting.py` 或 `figure_style.py` 后，运行图件复现脚本同步 `report/figures/`，不要让报告依赖 `code/outputs/figures/`。
 
+## 演示前端（demo/）
+
+需要 Node.js 20 或更新版本，包管理统一用 npm。
+
+```bash
+cd demo
+npm install
+npm run dev           # 5273，热更新
+npm run build         # 多文件 + sourcemap → demo/dist/
+npm run build:single  # 单文件 → demo/dist-single/index.html
+npm run preview       # 通过 HTTP 预览 demo/dist
+npm test
+npx tsc --noEmit
+```
+
+1. 修改 `demo/src/` 后必须通过 `tsc --noEmit` 与 `npm test`（29 项）。
+2. 两种构建都要通过；单文件版必须能在 `file://` 下直接打开，常规构建必须能经 `npm run preview` 打开。
+3. 改数值、几何或色标后，先重跑 `demo/scripts/export_data.py`，再重建两种产物。
+4. 演示只做展示性挤出，不得在文档或界面中把它说成三维计算。
+
 ## 数值约定
 
 - 数组按 `[j, i]`；`u_face` 为 `(48, 193)`，`v_face` 为 `(49, 192)`，`fluid` 为 `(48, 192)`。
@@ -90,5 +110,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 - 提交前运行相关检查，功能、格式化、图件和文档保持清晰的原子改动。
 - 不添加课程任务书/模板等外部参考文件；不提交 `code/outputs/`、`report/main.pdf`、`.venv/`、缓存、临时文件或 LaTeX 辅助文件。
+- 演示的 `node_modules/`、`public/data/`、`dist/`、`dist-single/`、`.generated/` 一律不提交。
 - 离散能量守恒不证明网格无关或高阶精度。当前只有一套网格，不得宣称网格无关解。
 - 讨论精度时明确一阶迎风数值耗散、近壁半网格温差近似及固定二维流场的限制。

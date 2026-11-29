@@ -34,6 +34,19 @@ Windows 的 Hyper-V/WSL 会保留 `5130–5229` 端口段，Vite 默认的 5173 
 
 常规构建的 `dist/index.html` 不能双击打开：`file://` 的 origin 是 `null`，浏览器会以 CORS 为由拦掉外链的 JS 与 CSS，页面只剩白屏。
 
+需要 Node.js 20 或更新版本，包管理使用 npm。
+
+## 验证
+
+```bash
+npx tsc --noEmit
+npm test
+npm run build
+npm run build:single
+```
+
+`npm test` 覆盖采样器、流线积分、壁面四边形与淡入过渡，共 29 项。
+
 ## 单文件版
 
 ```bash

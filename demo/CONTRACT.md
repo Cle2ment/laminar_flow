@@ -131,5 +131,5 @@ interface DemoData {
 
 1. `python demo/scripts/export_data.py` 退出码 0，打印每个文件的形状与校验值。
 2. 壁面热流 64 条样本之和等于 `Q_total_W_per_m`（容差 1e-9）。
-3. `npx tsc --noEmit` 与 `npm run build` 通过。
+3. `npx tsc --noEmit`、`npm run build` 与 `npm run build:single` 通过。
 4. 浏览器加载后无控制台错误，画布可见，交互可切换图层。

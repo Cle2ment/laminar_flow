@@ -7,21 +7,21 @@
 ```text
 .
 ├── code/
-│   ├── data/given_flow_distribution.npz  # 原始输入，只读
-│   ├── src/square_flow/                  # 求解、后处理、绘图与 CLI
-│   ├── tests/                            # 单元测试和真实算例检查
+│   ├── data/given_flow_distribution.npz   # 原始输入，只读
+│   ├── src/square_flow/                   # 求解、后处理、绘图与 CLI
+│   ├── tests/                             # 单元测试和真实算例检查
 │   └── pyproject.toml
 ├── report/
-│   ├── main.tex                          # 正式报告源文件
-│   ├── report_values.tex                 # 已归档的数值宏，编译所需
+│   ├── main.tex                           # 正式报告源文件
+│   ├── report_values.tex                  # 已归档的数值宏，编译所需
 │   ├── sections/literature_review.tex
-│   ├── research/                         # 文献证据与核验记录
-│   └── figures/                          # 正式图件、绘图源码快照与复现脚本
-├── demo/                                 # Three.js 交互演示，数据由脚本导出
-├── .vscode/                              # 共享 VS Code 配置
+│   ├── research/                          # 文献证据与核验记录
+│   └── figures/                           # 正式图件、绘图源码快照与复现脚本
+├── demo/                                  # Three.js 交互演示，数据由脚本导出
+├── .vscode/                               # 共享 VS Code 配置
 ├── ruff.toml                              # Python 格式与 lint
-├── ty.toml                               # ty 类型检查配置
-├── latexindent.yaml                      # TeX 格式规则
+├── ty.toml                                # ty 类型检查配置
+├── latexindent.yaml                       # TeX 格式规则
 ├── .editorconfig
 ├── .gitattributes
 ├── README.md
@@ -105,12 +105,23 @@ uv run python ../report/figures/code/reproduce_figures.py
 
 `demo/` 是 Three.js 交互演示，把二维温度场、给定速度流线和四壁热流放在同一场景中，便于答辩查看。深度方向只是展示性挤出，没有求解温度变化。
 
+需要 Node.js 20 或更新版本。数据由仓库内的真实计算结果导出：
+
 ```bash
 uv run --project code python demo/scripts/export_data.py
 cd demo
 npm install
-npm run dev
+npm run dev        # http://127.0.0.1:5273/
 ```
+
+构建产物有两种：
+
+| 命令 | 产物 | 用途 |
+| --- | --- | --- |
+| `npm run build` | `demo/dist/` | 外部 JS/CSS 与 sourcemap，便于调试；用 `npm run preview` 经 HTTP 查看 |
+| `npm run build:single` | `demo/dist-single/index.html` | 单文件，双击即开，可直接发给别人 |
+
+`dist/index.html` 不能双击：`file://` 下外链脚本会被 CORS 拦掉，页面会是白屏。交互说明与已知限制见 `demo/README.md`。
 
 ## 验证原则
 
