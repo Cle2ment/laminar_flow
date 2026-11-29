@@ -1,5 +1,6 @@
 {
-  "python.defaultInterpreterPath": "${workspaceFolder}/code/.venv",
+  "python.defaultInterpreterPath": "${workspaceFolder}/code/.venv/Scripts/python.exe",
+  "ruff.interpreter": "${workspaceFolder}/code/.venv/Scripts/python.exe",
   "python.analysis.extraPaths": [
     "${workspaceFolder}/code/src"
   ],
