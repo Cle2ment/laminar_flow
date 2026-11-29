@@ -16,7 +16,7 @@ import { useDemoStore } from "../state/store";
 import { FadeGroup } from "./FadeGroup";
 
 /** 三个下游截面的物理 x 坐标，m。 */
-export const SECTION_X = [0.04, 0.06, 0.09] as const;
+const SECTION_X = [0.04, 0.06, 0.09] as const;
 
 const FRAME_COLOR = "#6F7B8C";
 const ACTIVE_FRAME_COLOR = "#E7ECF3";

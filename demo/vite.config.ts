@@ -33,6 +33,10 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 5273,
     strictPort: false,
+    // 构建产物不参与热更新，避免写 dist 时触发整页 reload
+    watch: {
+      ignored: ["**/dist/**", "**/dist-single/**", "**/.generated/**"],
+    },
   },
   preview: {
     host: "127.0.0.1",
@@ -44,5 +48,15 @@ export default defineConfig({
     emptyOutDir: true,
     // 单文件构建把字体以外的资源全部内联；普通构建保持默认。
     assetsInlineLimit: embed ? 100_000_000 : 4096,
+    // 单文件版输出 IIFE，而不是 ES module：部分浏览器在 file:// 下
+    // 会以 CORS 为由拒绝执行 module 脚本，换成经典脚本后双击必然可运行。
+    rollupOptions: embed
+      ? {
+          output: {
+            format: "iife" as const,
+            inlineDynamicImports: true,
+          },
+        }
+      : undefined,
   },
 });

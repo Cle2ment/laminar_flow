@@ -34,6 +34,8 @@ npm run build:single
 
 产物是 `demo/dist-single/index.html`，约 1.4 MB：JS、CSS 与全部场数据都已内嵌，双击就能在浏览器里打开，断网也能用。发给别人时只需要这一个文件。
 
+脚本以 IIFE 形式内联在 `</body>` 前、不使用 ES module，避免部分浏览器在 `file://` 下以跨域为由拒绝执行模块脚本。
+
 要一个固定网址，把这个文件放进空文件夹并改名为 `index.html`，然后：
 
 - **Netlify Drop**：打开 <https://app.netlify.com/drop>，把文件夹拖进去，几秒后得到 `https://xxx.netlify.app`；注册后可改名与保留。
