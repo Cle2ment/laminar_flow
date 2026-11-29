@@ -1,44 +1,76 @@
 # AGENTS.md
 
-## 项目目的
+## 项目与仓库边界
 
-本仓库只求解教师给定速度场上的稳态能量方程。任务书和报告模板位于仓库外的 `../references/`，不得复制进仓库或提交到 `origin`。正式报告位于仓库外的 `../report/`。
+本仓库只求解教师给定速度场上的稳态能量方程，不实现流场、SIMPLE 或共轭传热。
 
-## 不可破坏的约定
+- 发布分支为 `master`，上游为 `origin/master`；协作修改使用短生命周期功能分支和原子提交。
+- `data/given_flow_distribution.npz` 是只读原始输入，不得修改。
+- `outputs/` 是可重算生成目录，不提交，也不手工编辑。
+- `../references/` 含任务书和模板，不得复制进仓库或提交。
+- `../report/` 含正式 LaTeX 报告，位于本仓库之外；随作业交付，但不要擅自移动进 `code/`。
 
-- 原始输入为 `data/given_flow_distribution.npz`，不得改写。数组按 `[j, i]` 排列。
-- `u_face` 形状为 `(48, 193)`，`v_face` 为 `(49, 192)`，`fluid` 为 `(48, 192)`。
-- 障碍物固体单元不建立未知量，不用固体内部的显示填充值计算温度极值或热流。
-- 扩散采用中心差分，对流采用一阶迎风；内部面通量必须守恒。
-- 入口定温边界包含对流和扩散；障碍壁采用半网格导热距离；上下壁绝热；出口零扩散但保留对流通量。
-- 四壁向流体传热取正，结果按单位深度使用 `W/m`。
-- 能量审计必须包含 `Q_in_diffusion`。相对能量残差的分母为四个独立能量通量绝对值之和。
-- `outputs/` 是生成目录且被 Git 忽略；不要提交生成物，也不要手工修改其中的结果。
+## 开发环境与编辑器
 
-## 常用命令
+在 `code/` 执行 `uv sync --extra dev` 创建环境。VS Code 应打开共享多根工作区：
 
 ```bash
-# 聚焦测试
-uv run --extra dev pytest
-
-# 从原始数据完整重算
-uv run square-flow
-
-# 重建报告（先完成上一步）
-cd ../report && latexmk -xelatex main.tex
+code laminar_flow.code-workspace
 ```
 
-无 uv 时，先执行 `python -m pip install -e ".[dev]"`，再使用 `pytest` 和 `square-flow`。
+工作区同时加载 `code/` 和 `../report/`，固定 Python 解释器、`src/` 导入路径、pytest、Ruff 和 LaTeX Workshop 配置。不要使用个人全局格式化器覆盖项目规则。
 
-## 修改规则
+## 格式化与静态检查
 
-1. 修改离散、边界或后处理后，必须同时运行测试和真实算例，检查实际输出而不只看退出码。
-2. 真实算例至少检查：8960 个流体未知量、流体温度位于 `[300, 310] K`（仅允许机器精度误差）、矩阵残差、四壁热量求和以及全域能量残差。
-3. 报告数值只能来自 `outputs/report_values.tex`；不得为排版或叙事手工改写计算结果。
-4. 图内标注使用英文以避免字体依赖，报告正文和图题使用中文。
-5. 保持实现聚焦：不要加入流场求解、SIMPLE、共轭传热或任务书未要求的框架。
-6. 提交按功能保持原子性；不要混入原始数据改动、参考文件、缓存或本地环境。
+规则文件：`ruff.toml`、`latexindent.yaml`、`.editorconfig`；换行约束见 `.gitattributes`。
 
-## 结果解释边界
+```bash
+# Python：统一格式与 import 顺序
+uv run --extra dev ruff format src tests
+uv run --extra dev ruff check --fix src tests
 
-离散能量守恒只说明通量闭合，不证明网格无关或高阶精度。当前只有一套给定网格，不得将结果描述为网格无关解。讨论精度时应明确一阶迎风的数值耗散、近壁半网格温差近似及固定二维流场的限制。
+# 提交前只读检查
+uv run --extra dev ruff format --check src tests
+uv run --extra dev ruff check src tests
+
+# TeX：两个空格缩进，不自动改写断行
+cd ../report && latexindent -s -wd -l=../code/latexindent.yaml main.tex
+```
+
+- Python：Ruff，88 列、4 空格、双引号、LF。
+- TeX：latexindent，2 空格；不得启用自动换行或一句一行。
+- 不要用 Black、Prettier 或其他格式化器处理 Python/TeX。
+- 不要格式化 `outputs/report_values.tex` 等生成文件。
+- 清理 latexindent 生成的 `.bak*` 和 `indent.log`，不要提交。
+
+## 测试、计算与报告
+
+```bash
+uv run --extra dev pytest
+uv run square-flow
+cd ../report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+无 uv 时，先执行 `python -m pip install -e ".[dev]"`，再使用 `ruff`、`pytest` 和 `square-flow`。
+
+1. 修改 Python 后必须运行 Ruff 检查和 pytest。
+2. 修改离散、边界或后处理后，还必须完整重算并检查实际输出，不能只看退出码。
+3. 修改 TeX 后必须重编译，检查 Overfull、Underfull、未解析引用及页面布局。
+4. 报告数值只能来自 `outputs/report_values.tex`；重算后同步重建报告。
+
+## 数值约定
+
+- 数组按 `[j, i]`；`u_face` 为 `(48, 193)`，`v_face` 为 `(49, 192)`，`fluid` 为 `(48, 192)`。
+- 256 个固体单元不建立未知量，不用其显示填充值统计温度或热流。
+- 扩散采用中心差分，对流采用逐面一阶迎风；内部面通量守恒。
+- 入口定温包含对流和扩散；障碍壁采用半网格导热距离；上下壁绝热；出口零扩散但保留对流通量。
+- 四壁向流体传热取正，按单位深度使用 `W/m`。
+- 能量审计包含 `Q_in_diffusion`；相对残差分母为四个独立能量通量绝对值之和。
+- 真实算例检查：8960 个未知量、流体温度位于 `[300, 310] K`（仅允许机器精度误差）、矩阵残差、四壁热量求和和全域能量残差。
+
+## 提交与结果解释
+
+- 提交前运行上述相关检查，保持功能、格式化、文档各自为清晰的原子改动。
+- 不提交 `.venv/`、缓存、参考文件、生成结果或个人编辑器设置。
+- 离散能量守恒不证明网格无关或高阶精度。当前只有一套网格，不得宣称网格无关解。
+- 讨论精度时明确一阶迎风数值耗散、近壁半网格温差近似及固定二维流场的限制。

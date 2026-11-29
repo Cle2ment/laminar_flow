@@ -18,6 +18,9 @@ code/
 ├── src/square_flow/                 # 求解、后处理、绘图与 CLI
 ├── tests/                           # 聚焦单元测试和真实算例校验
 ├── outputs/                         # 运行后生成，已被 Git 忽略
+├── laminar_flow.code-workspace      # Python + LaTeX 多根工作区
+├── ruff.toml                        # Python 格式化与 lint 规则
+├── latexindent.yaml                 # TeX 缩进规则
 ├── pyproject.toml
 ├── README.md
 └── AGENTS.md
@@ -45,6 +48,20 @@ square-flow
 ```
 
 可用 `square-flow --help` 查看输入和输出路径参数。默认读取 `data/given_flow_distribution.npz`，并写入 `outputs/`。
+
+## 编辑器与格式化
+
+在完整作业目录的 `code/` 中执行 `code laminar_flow.code-workspace` 打开共享多根工作区。工作区同时加载代码和 `../report/`，并配置 Pylance、pytest、Ruff 与 LaTeX Workshop，避免 `src/` 导入解析和 TeX 根文件识别错误。单独克隆本仓库时，可直接将 `code/` 作为文件夹开发 Python；如需使用多根工作区编辑报告，应保持 `../report/` 存在。
+
+项目统一使用 Ruff 格式化 Python，使用 latexindent 格式化 TeX；规则分别固定在 `ruff.toml` 和 `latexindent.yaml`，不要用其他格式化器覆盖：
+
+```bash
+uv run --extra dev ruff format src tests
+uv run --extra dev ruff check src tests
+cd ../report && latexindent -s -wd -l=../code/latexindent.yaml main.tex
+```
+
+通用编辑规则见 `.editorconfig`，Git 换行和二进制文件规则见 `.gitattributes`。更多协作约定见 `AGENTS.md`。
 
 ## 输出文件
 
