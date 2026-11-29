@@ -254,3 +254,17 @@ export function parseWallFlux(raw: unknown): WallFluxData {
     q2_max: num(root["q2_max"], "wall_flux.q2_max"),
   };
 }
+
+/**
+ * 把 base64 字符串还原为 ArrayBuffer（单文件构建用）。
+ *
+ * 浏览器与 Node 都提供 `atob`；二进制仍是导出时的 little-endian 顺序。
+ */
+export function decodeBase64(encoded: string): ArrayBuffer {
+  const binary = atob(encoded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes.buffer;
+}

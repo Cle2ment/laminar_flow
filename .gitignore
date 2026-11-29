@@ -63,3 +63,7 @@ playwright-report/
 
 # Generated demo field data, rebuilt by demo/scripts/export_data.py
 demo/public/data/
+
+# Standalone single-file build inputs and output
+demo/.generated/
+demo/dist-single/

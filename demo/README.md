@@ -26,6 +26,22 @@ Windows 的 Hyper-V/WSL 会保留 `5130–5229` 端口段，Vite 默认的 5173 
 
 构建产物必须通过 HTTP 访问。直接双击 `dist/index.html` 时，`fetch` 读取二进制数据会被 `file://` 的 CORS 策略拦住，页面会停在加载状态。
 
+## 单文件版（无需服务器、无需安装）
+
+```bash
+npm run build:single
+```
+
+产物是 `demo/dist-single/index.html`，约 1.4 MB：JS、CSS 与全部场数据都已内嵌，双击就能在浏览器里打开，断网也能用。发给别人时只需要这一个文件。
+
+要一个固定网址，把这个文件放进空文件夹并改名为 `index.html`，然后：
+
+- **Netlify Drop**：打开 <https://app.netlify.com/drop>，把文件夹拖进去，几秒后得到 `https://xxx.netlify.app`；注册后可改名与保留。
+- **Cloudflare Pages**：控制台 → Workers & Pages → Create → Pages → Upload assets，拖入同一个文件夹。
+- **GitHub Pages**：本仓库是私有仓库，免费账户不能发布私有仓库的 Pages，除非升级或把仓库转为公开。
+
+单文件版与开发版使用同一份数据；重新计算后要再次执行 `npm run build:single`。
+
 ## 数据
 
 导出脚本读取：
