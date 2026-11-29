@@ -10,7 +10,7 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useDemoStore } from "../state/store";
 
-const OBSTACLE_COLOR = "#6B7483";
+const OBSTACLE_COLOR = "#7E8798";
 const EDGE_COLOR = "#C9D1DB";
 
 export function Obstacle() {
@@ -67,8 +67,8 @@ export function Obstacle() {
         <boxGeometry args={[width, height, depth]} />
         <meshStandardMaterial
           color={OBSTACLE_COLOR}
-          metalness={0.12}
-          roughness={0.55}
+          metalness={0.3}
+          roughness={0.45}
           envMapIntensity={1.1}
         />
       </mesh>

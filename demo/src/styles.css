@@ -1,13 +1,13 @@
-/* 演示前端基础样式：浅灰底、白色面板、细边框，与报告风格一致。
-   不使用深色渐变、发光或装饰性动画。 */
+/* 演示前端基础样式：深色底、深灰面板、细边框。
+   画布与面板共用一套中性色，保证 cividis 数据面在两种底色上都清晰。 */
 
 :root {
   /* 与场景 `scene.background` 一致，画布与页面之间不出现色块接缝 */
-  --bg: #edf0f4;
-  --panel: #ffffff;
-  --border: #d8dee6;
-  --text: #1f2933;
-  --text-muted: #5f6b7a;
+  --bg: #0d1015;
+  --panel: #151a22;
+  --border: #262e3a;
+  --text: #e7ecf3;
+  --text-muted: #93a0b2;
   /* 面板本体 320px，另加两侧 12px 外边距，避免白色卡片贴住画布 */
   --panel-width: 344px;
   --footer-height: 32px;
@@ -72,6 +72,13 @@ body {
   text-wrap: balance;
 }
 
+.stage-hint {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
 .stage-meta {
   margin: 5px 0 0;
   color: var(--text-muted);
@@ -100,7 +107,7 @@ body {
 .stage-status__detail {
   margin: 0;
   max-width: 46ch;
-  color: #9a2f2f;
+  color: #f0796e;
   font-size: 12px;
   word-break: break-word;
 }
@@ -134,7 +141,7 @@ body {
   border-radius: 8px;
   background: var(--panel);
   scrollbar-width: thin;
-  scrollbar-color: #c8d1dc transparent;
+  scrollbar-color: #333d4b transparent;
 }
 
 .panel::-webkit-scrollbar {
@@ -143,7 +150,7 @@ body {
 
 .panel::-webkit-scrollbar-thumb {
   border-radius: 4px;
-  background: #d8dee6;
+  background: #2a3340;
 }
 
 .panel::-webkit-scrollbar-track {
@@ -194,7 +201,7 @@ body {
 
 .panel__status {
   margin: 12px 0 0;
-  color: #6b7280;
+  color: #93a0b2;
   font-size: 12px;
 }
 
@@ -202,7 +209,7 @@ body {
 .panel-section {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid #1e2430;
 }
 
 .panel-section__title {
@@ -235,12 +242,12 @@ body {
   width: 13px;
   height: 13px;
   margin: 0;
-  accent-color: #1f2937;
+  accent-color: #6ea8fe;
   cursor: pointer;
 }
 
 .layer input[type="checkbox"]:focus-visible {
-  outline: 2px solid #1f2937;
+  outline: 2px solid #6ea8fe;
   outline-offset: 2px;
 }
 
@@ -266,7 +273,7 @@ body {
 }
 
 .legend__unit {
-  color: #6b7280;
+  color: #93a0b2;
   font-size: 11px;
 }
 
@@ -282,13 +289,13 @@ body {
   display: flex;
   justify-content: space-between;
   margin-top: 2px;
-  color: #6b7280;
+  color: #93a0b2;
   font-size: 10.5px;
 }
 
 .legend__note {
   margin: 5px 0 0;
-  color: #6b7280;
+  color: #93a0b2;
   font-size: 10.5px;
   line-height: 1.45;
 }
@@ -320,7 +327,7 @@ body {
 
 .panel-table tr + tr th,
 .panel-table tr + tr td {
-  border-top: 1px solid #f2f4f7;
+  border-top: 1px solid #1b222c;
 }
 
 .panel-table__sum th,
@@ -335,7 +342,7 @@ body {
 }
 
 .panel .unit {
-  color: #6b7280;
+  color: #93a0b2;
 }
 
 .panel .sym {
@@ -360,7 +367,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 4px;
   background: transparent;
-  color: #6b7280;
+  color: #93a0b2;
   font: inherit;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
@@ -371,17 +378,17 @@ body {
 }
 
 .section-picker__btn:hover {
-  border-color: #aab5c2;
+  border-color: #3a4553;
   color: var(--text);
 }
 
 .section-picker__btn[aria-pressed="true"] {
-  border-color: #1f2937;
-  color: #1f2937;
+  border-color: #6ea8fe;
+  color: #e7ecf3;
 }
 
 .section-picker__btn:focus-visible {
-  outline: 2px solid #1f2937;
+  outline: 2px solid #6ea8fe;
   outline-offset: 1px;
 }
 
@@ -395,7 +402,7 @@ body {
 }
 
 .profile-chart text {
-  fill: #6b7280;
+  fill: #93a0b2;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -411,7 +418,7 @@ body {
 }
 
 .profile-chart__label {
-  fill: #6b7280;
+  fill: #93a0b2;
   font-size: 10px;
   letter-spacing: 0.02em;
 }
@@ -432,7 +439,7 @@ body {
 }
 
 .readout dt {
-  color: #6b7280;
+  color: #93a0b2;
   font-style: italic;
 }
 
@@ -444,13 +451,13 @@ body {
 
 .probe__empty {
   margin: 0;
-  color: #9ca3af;
+  color: #a9b4c4;
   font-size: 12px;
 }
 
 .probe__note {
   margin: 5px 0 0;
-  color: #6b7280;
+  color: #93a0b2;
   font-size: 11.5px;
 }
 
@@ -458,12 +465,12 @@ body {
 .panel-source {
   margin-top: 14px;
   padding-top: 10px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid #1e2430;
 }
 
 .panel-source p {
   margin: 0;
-  color: #6b7280;
+  color: #93a0b2;
   font-size: 10.5px;
   line-height: 1.55;
 }
@@ -472,28 +479,6 @@ body {
 
 /* 下游截面标签：白底、1px 细边框、小字，只说明位置，不拦截鼠标。
    透明度由 `Sections` 写在 drei `Html` 容器上，过渡 150 ms 线性。 */
-.section-label {
-  display: inline-block;
-  padding: 2px 6px;
-  border: 1px solid #d6dbe3;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-  color: #4b5563;
-  font-family: inherit;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
-.section-label[data-active="true"] {
-  border-color: #9aa4b1;
-}
-
 /* ---------- 窄屏：面板移到画布下方，整宽、不覆盖画布 ---------- */
 
 @media (max-width: 899px) {

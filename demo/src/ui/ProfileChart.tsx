@@ -20,9 +20,9 @@ const PLOT_H = VIEW_H - PAD_TOP - PAD_BOTTOM;
 const AXIS_BOTTOM = PAD_TOP + PLOT_H;
 
 /** 未选中任何截面时，三条曲线统一用中灰，避免默认视图过浅。 */
-const COLOR_IDLE = "#6B7280";
-const COLOR_DIM = "#9CA3AF";
-const COLOR_ACTIVE = "#1F2937";
+const COLOR_IDLE = "#93A0B2";
+const COLOR_DIM = "#5A6473";
+const COLOR_ACTIVE = "#E7ECF3";
 
 export interface ProfileChartProps {
   profiles: Profile[];

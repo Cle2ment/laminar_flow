@@ -17,7 +17,7 @@ import { useDemoStore } from "../state/store";
 export const GLASS_THICKNESS = 0.0006;
 /** 边框梁截面边长，m。 */
 export const FRAME_SIZE = 0.0006;
-const FRAME_COLOR = "#C2C9D3";
+const FRAME_COLOR = "#7C8696";
 
 /** 一块盒体：位置与三边尺寸，m（场景坐标）。 */
 interface BoxPiece {
@@ -101,7 +101,7 @@ export function Channel() {
       {beams.map((beam) => (
         <mesh key={beam.key} position={beam.position} castShadow receiveShadow={false}>
           <boxGeometry args={beam.size} />
-          <meshStandardMaterial color={FRAME_COLOR} metalness={0.55} roughness={0.35} />
+          <meshStandardMaterial color={FRAME_COLOR} metalness={0.8} roughness={0.32} />
         </mesh>
       ))}
     </group>

@@ -28,10 +28,10 @@ export function Scene() {
       gl={{
         antialias: true,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.0,
+        toneMappingExposure: 1.05,
       }}
     >
-      <color attach="background" args={["#EDF0F4"]} />
+      <color attach="background" args={["#0D1015"]} />
 
       <Stage />
 
@@ -47,10 +47,13 @@ export function Scene() {
         enableDamping
         dampingFactor={0.08}
         target={[0, 0, 0]}
-        minDistance={0.03}
-        maxDistance={0.6}
-        minPolarAngle={0.25}
-        maxPolarAngle={Math.PI * 0.48}
+        enablePan
+        screenSpacePanning
+        panSpeed={0.8}
+        minDistance={0.02}
+        maxDistance={1.2}
+        minPolarAngle={0.02}
+        maxPolarAngle={Math.PI - 0.02}
       />
     </Canvas>
   );

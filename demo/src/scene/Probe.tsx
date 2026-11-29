@@ -33,7 +33,7 @@ export function Probe() {
       <mesh>
         <ringGeometry args={[PROBE_RING_INNER, PROBE_RING_RADIUS, 40]} />
         <meshBasicMaterial
-          color="#1F2937"
+          color="#E7ECF3"
           side={THREE.DoubleSide}
           transparent
           opacity={0.95}

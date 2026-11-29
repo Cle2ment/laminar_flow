@@ -45,6 +45,7 @@ export default function App() {
         <header className="stage-header">
           <h1 className="stage-title">{data?.manifest.case ?? CASE_TITLE}</h1>
           <p className="stage-meta">{CASE_META}</p>
+          <p className="stage-hint">左键旋转｜右键平移｜滚轮缩放</p>
         </header>
 
         {data !== null ? (
