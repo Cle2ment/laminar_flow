@@ -4,7 +4,7 @@ Layout contract: natural figure width equals the report text width
 (164 mm); PNG previews are rasterised at 300 dpi and each figure also
 exports a vector PDF twin with editable TrueType text
 (``pdf.fonttype = 42``).  All in-figure text is English, Arial (with a
-DejaVu Sans fallback) at 7.5-9 pt so every rendered glyph stays above
+DejaVu Sans fallback) at 8.5-10 pt so every rendered glyph stays above
 the 5 pt floor.
 
 The render-time multi-panel alignment gate is imported lazily: it is
@@ -70,11 +70,11 @@ def apply_style() -> None:
         {
             "font.family": "sans-serif",
             "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-            "font.size": 8.0,
-            "axes.labelsize": 8.0,
-            "xtick.labelsize": 7.5,
-            "ytick.labelsize": 7.5,
-            "legend.fontsize": 7.5,
+            "font.size": 9.0,
+            "axes.labelsize": 9.0,
+            "xtick.labelsize": 8.5,
+            "ytick.labelsize": 8.5,
+            "legend.fontsize": 8.5,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "svg.fonttype": "none",
@@ -122,7 +122,7 @@ def add_panel_label(
     *,
     x_offset_pt: float = -11.0,
     y_offset_pt: float = 5.0,
-    fontsize: float = 9.0,
+    fontsize: float = 10.0,
 ) -> None:
     """Bold lowercase panel letter anchored at the axes top-left corner.
 

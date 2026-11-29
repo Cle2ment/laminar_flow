@@ -13,6 +13,8 @@ import pytest
 from square_flow.assembly import iter_faces
 from square_flow.plotting import (
     PROFILE_X_M,
+    TEMPERATURE_ZOOM_BOUNDS_MM,
+    face_window,
     internal_face_peclet,
     profile_sections,
     temperature_profile,
@@ -65,6 +67,31 @@ def test_profile_interpolation_unchanged(real_case):
         )
         assert np.allclose(values, reference, rtol=0.0, atol=1e-12)
     assert set(profile_sections(field, t)) == set(PROFILE_X_M)
+
+
+def test_temperature_zoom_bounds_match_faces(field):
+    """The shared zoom constant must land exactly on real face boundaries.
+
+    Guards the magnified temperature panel (x = 15-60 mm, y = 5-25 mm): a
+    future change to the panel limits, the face window or the dashed marker
+    rectangle would break this test instead of silently drifting.
+    """
+    assert TEMPERATURE_ZOOM_BOUNDS_MM == (15.0, 60.0, 5.0, 25.0)
+    x0, x1, y0, y1 = TEMPERATURE_ZOOM_BOUNDS_MM
+    i0, i1 = face_window(field.dx, x0, x1)
+    j0, j1 = face_window(field.dy, y0, y1)
+    assert (i0, i1, j0, j1) == (24, 96, 8, 40)
+    # The window edges are real grid faces of the shipped case.
+    assert field.x_faces[i0] * 1e3 == pytest.approx(x0, abs=1e-9)
+    assert field.x_faces[i1] * 1e3 == pytest.approx(x1, abs=1e-9)
+    assert field.y_faces[j0] * 1e3 == pytest.approx(y0, abs=1e-9)
+    assert field.y_faces[j1] * 1e3 == pytest.approx(y1, abs=1e-9)
+    # The window stays inside the domain and contains the whole obstacle.
+    assert 0 <= i0 < i1 <= field.nx
+    assert 0 <= j0 < j1 <= field.ny
+    oi0, oi1, oj0, oj1 = field.solid_bounds
+    assert i0 < oi0 and oi1 < i1
+    assert j0 < oj0 and oj1 < j1
 
 
 def test_wall_flux_series_keeps_all_64_faces(real_case):

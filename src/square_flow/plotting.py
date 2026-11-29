@@ -20,7 +20,7 @@ Export contract (enforced by :mod:`square_flow.figure_style`): each plot
 is written as ``<stem>.png`` and ``<stem>.pdf``; PNG previews use
 dpi = 300, vector exports keep editable text via ``pdf.fonttype = 42``
 and ``svg.fonttype = "none"``, and the sans-serif font family is
-Arial / Helvetica / DejaVu Sans at 7.5-9 pt (>= 5 pt glyph floor).  No
+Arial / Helvetica / DejaVu Sans at 8.5-10 pt (>= 5 pt glyph floor).  No
 ``.svg`` twin is exported because the report embeds the PDF; the
 editable-text setting would apply to one if ever requested.
 """
@@ -48,7 +48,9 @@ from .postprocess import WALL_SIDES  # noqa: E402
 
 __all__ = [
     "PROFILE_X_M",
+    "TEMPERATURE_ZOOM_BOUNDS_MM",
     "WallFluxSeries",
+    "face_window",
     "internal_face_peclet",
     "plot_flow_mask",
     "plot_geometry",
@@ -64,6 +66,12 @@ __all__ = [
 ]
 
 PROFILE_X_M = (0.04, 0.06, 0.09)
+
+# Magnified window of the temperature-field panel b: (x0, x1, y0, y1) in
+# millimetres.  Panel limits, the face-index window of the displayed data and
+# the dashed marker rectangle on panel a all read this single constant, and a
+# regression test pins it to real face boundaries of the case grid.
+TEMPERATURE_ZOOM_BOUNDS_MM = (15.0, 60.0, 5.0, 25.0)
 
 # One colour/marker pair per downstream section, kept identical across all
 # figures that compare sections (colour-vision-deficiency safe, Tol bright).
@@ -123,7 +131,7 @@ def _pcolormesh(ax: Axes, x: np.ndarray, y: np.ndarray, data: np.ndarray, **kwar
     return ax.pcolormesh(x, y, data, snap=False, edgecolors="face", **kwargs)
 
 
-def _face_window(spacing: float, lo_mm: float, hi_mm: float) -> tuple[int, int]:
+def face_window(spacing: float, lo_mm: float, hi_mm: float) -> tuple[int, int]:
     """Exact face indices for a window in millimetres (must land on faces)."""
     lo = lo_mm * 1e-3 / spacing
     hi = hi_mm * 1e-3 / spacing
@@ -283,7 +291,7 @@ def plot_velocity_magnitude(field: FlowField, path: Path) -> None:
     fs.apply_style()
     height = 50.0
     fig = plt.figure(figsize=fs.mm_size(fs.FIG_WIDTH_MM, height))
-    ax = fs.add_axes_mm(fig, height, left=13, bottom=10, width=134, height=33.5)
+    ax = fs.add_axes_mm(fig, height, left=13, bottom=10, width=132, height=33.0)
 
     u_centre = 0.5 * (field.u_face[:, :-1] + field.u_face[:, 1:])
     v_centre = 0.5 * (field.v_face[:-1, :] + field.v_face[1:, :])
@@ -308,10 +316,10 @@ def plot_velocity_magnitude(field: FlowField, path: Path) -> None:
         height,
         cmap=cmap,
         norm=norm,
-        left=149.5,
+        left=147.5,
         bottom=10,
         width=3.2,
-        height=33.5,
+        height=33.0,
         ticks=list(np.arange(0.0, speed_max, 0.02)),
         label="|U| [m/s]",
     )
@@ -342,6 +350,7 @@ def plot_temperature_field(
     cmap = matplotlib.colormaps["cividis"].with_extremes(bad=fs.SOLID_FILL)
     norm = Normalize(vmin=field.T_in, vmax=field.T_wall)
 
+    zoom_x0, zoom_x1, zoom_y0, zoom_y1 = TEMPERATURE_ZOOM_BOUNDS_MM
     panels = (
         (
             ax_a,
@@ -353,20 +362,20 @@ def plot_temperature_field(
         ),
         (
             ax_b,
-            (15.0, 60.0),
-            (5.0, 25.0),
-            (15.0, 30.0, 45.0, 60.0),
-            (5.0, 15.0, 25.0),
+            (zoom_x0, zoom_x1),
+            (zoom_y0, zoom_y1),
+            (zoom_x0, 30.0, 45.0, zoom_x1),
+            (zoom_y0, 15.0, zoom_y1),
             "b",
         ),
     )
     _pcolormesh(
         ax_a, _mm(field.x_faces), _mm(field.y_faces), masked, cmap=cmap, norm=norm
     )
-    # Panel b magnifies the exact face-index window (15-60 mm, 5-25 mm); the
-    # window falls on grid faces, so no cell is cut and no value is changed.
-    i_lo, i_hi = _face_window(field.dx, 15.0, 60.0)
-    j_lo, j_hi = _face_window(field.dy, 5.0, 25.0)
+    # Panel b magnifies the exact face-index window from TEMPERATURE_ZOOM_BOUNDS_MM;
+    # the window falls on grid faces, so no cell is cut and no value is changed.
+    i_lo, i_hi = face_window(field.dx, zoom_x0, zoom_x1)
+    j_lo, j_hi = face_window(field.dy, zoom_y0, zoom_y1)
     _pcolormesh(
         ax_b,
         _mm(field.x_faces[i_lo : i_hi + 1]),
@@ -386,12 +395,12 @@ def plot_temperature_field(
         ax.set_gid(letter)
         fs.add_panel_label(ax, letter)
     ax_a.set_ylabel("y [mm]")
-    # Magnified window of panel b, marked on the full domain.
+    # Magnified window of panel b, marked on the full domain (same constant).
     ax_a.add_patch(
         Rectangle(
-            (15.0, 5.0),
-            45.0,
-            20.0,
+            (zoom_x0, zoom_y0),
+            zoom_x1 - zoom_x0,
+            zoom_y1 - zoom_y0,
             fill=False,
             edgecolor=fs.INK,
             linewidth=0.8,
@@ -491,7 +500,7 @@ def plot_wall_heat_flux(field: FlowField, records: list[dict], path: Path) -> No
     """All 64 local wall heat-flux samples; per-side Q' shown in the legends."""
     fs.apply_style()
     del field  # the records already carry the wall geometry
-    height = 50.0
+    height = 55.0  # two-legend rows need a taller top margin at 8.5 pt
     fig = plt.figure(figsize=fs.mm_size(fs.FIG_WIDTH_MM, height))
     series = wall_flux_series(records)
 
@@ -511,14 +520,16 @@ def plot_wall_heat_flux(field: FlowField, records: list[dict], path: Path) -> No
     vertical.set_ylabel("q\u2033 [W/m\u00b2]")
     vertical.set_xlim(9.5, 20.5)
     vertical.set_xticks((10.0, 15.0, 20.0))
+    # One entry per row: at 8.5 pt a two-column legend would overrun the
+    # 70 mm panel into the gutter (checked at final size).
     vertical.legend(
         loc="lower left",
         bbox_to_anchor=(0.0, 1.02),
-        ncol=2,
+        ncol=1,
         frameon=False,
         handlelength=1.6,
         borderaxespad=0.0,
-        columnspacing=1.0,
+        labelspacing=0.3,
     )
     vertical.set_gid("vertical")
 
@@ -540,11 +551,11 @@ def plot_wall_heat_flux(field: FlowField, records: list[dict], path: Path) -> No
     horizontal.legend(
         loc="lower left",
         bbox_to_anchor=(0.0, 1.02),
-        ncol=2,
+        ncol=1,
         frameon=False,
         handlelength=1.6,
         borderaxespad=0.0,
-        columnspacing=1.0,
+        labelspacing=0.3,
     )
     horizontal.set_gid("horizontal")
 
@@ -633,23 +644,24 @@ def plot_geometry(field: FlowField, path: Path) -> None:
     for y_arrow in (6.5, 13.5, 20.5):
         ax.annotate("", xy=(8.0, y_arrow), xytext=(1.5, y_arrow), arrowprops=arrow)
         ax.annotate("", xy=(119.0, y_arrow), xytext=(112.5, y_arrow), arrowprops=arrow)
-    ax.text(2.0, 24.8, "U_in", fontsize=8.0, ha="left", color=fs.INK)
+    ax.text(2.0, 26.0, "U_in", fontsize=9.0, ha="left", color=fs.INK)
     ax.text(
-        2.0, 3.0, f"T_in = {field.T_in:.0f} K", fontsize=7.5, ha="left", color=fs.INK
+        2.0, 3.0, f"T_in = {field.T_in:.0f} K", fontsize=8.5, ha="left", color=fs.INK
     )
-    ax.text(132.0, 24.8, "Outlet", fontsize=8.0, ha="right", color=fs.INK)
+    ax.text(132.0, 26.0, "Outlet", fontsize=9.0, ha="right", color=fs.INK)
     ax.text(
         132.0,
         3.0,
         "zero diffusive flux (\u2202T/\u2202n = 0)",
-        fontsize=7.5,
+        fontsize=8.5,
         ha="right",
         color=fs.INK,
     )
 
-    # Adiabatic wall callouts (inside the channel, clear of dimensions).
-    ax.text(75.0, 27.8, "Adiabatic wall", fontsize=7.5, ha="center", color="0.30")
-    ax.text(75.0, 2.2, "Adiabatic wall", fontsize=7.5, ha="center", color="0.30")
+    # Adiabatic wall callouts (inside the channel, clear of dimensions and of
+    # the long outlet annotation at the lower right).
+    ax.text(62.0, 27.6, "Adiabatic wall", fontsize=8.5, ha="center", color="0.30")
+    ax.text(62.0, 2.4, "Adiabatic wall", fontsize=8.5, ha="center", color="0.30")
 
     # Isothermal wall callout with leader to the obstacle.
     ax.plot([x1 + 0.3, x1 + 1.9], [yc, yc], color=hot_edge, linewidth=0.7)
@@ -657,7 +669,7 @@ def plot_geometry(field: FlowField, path: Path) -> None:
         x1 + 2.6,
         yc,
         f"Isothermal obstacle\nT_w = {field.T_wall:.0f} K on all four walls",
-        fontsize=7.5,
+        fontsize=8.5,
         ha="left",
         va="center",
         linespacing=1.4,
@@ -677,7 +689,7 @@ def plot_geometry(field: FlowField, path: Path) -> None:
         -6.0,
         yc,
         f"H = {h_ch:.0f} mm",
-        fontsize=7.5,
+        fontsize=8.5,
         rotation=90,
         rotation_mode="anchor",
         ha="center",
@@ -686,7 +698,7 @@ def plot_geometry(field: FlowField, path: Path) -> None:
     )
     ax.annotate("", xy=(22.6, y0), xytext=(22.6, y1), arrowprops=dim)
     ax.text(
-        22.0, y1 + 2.4, f"B = {x1 - x0:.0f} mm", fontsize=7.5, ha="right", color=fs.INK
+        22.0, y1 + 2.4, f"B = {x1 - x0:.0f} mm", fontsize=8.5, ha="right", color=fs.INK
     )
     ax.annotate(
         "", xy=(0.0, h_ch + band + 1.2), xytext=(xc, h_ch + band + 1.2), arrowprops=dim
@@ -695,12 +707,12 @@ def plot_geometry(field: FlowField, path: Path) -> None:
         0.5 * xc,
         h_ch + band + 2.5,
         f"x_c = {xc:.0f} mm",
-        fontsize=7.5,
+        fontsize=8.5,
         ha="center",
         color=fs.INK,
     )
     ax.annotate("", xy=(0.0, -6.2), xytext=(L, -6.2), arrowprops=dim)
-    ax.text(0.5 * L, -8.6, f"L = {L:.0f} mm", fontsize=7.5, ha="center", color=fs.INK)
+    ax.text(0.5 * L, -8.6, f"L = {L:.0f} mm", fontsize=8.5, ha="center", color=fs.INK)
 
     ax.set_xlim(-8.0, 133.5)
     ax.set_ylim(-10.4, 36.8)
@@ -800,13 +812,13 @@ def plot_peclet_distribution(field: FlowField, path: Path) -> None:
         # placed outside the plot area so no drawn line can cross it.
         from matplotlib.transforms import ScaledTranslation
 
-        offset = ScaledTranslation(-4.0 / 72.0, 5.0 / 72.0, fig.dpi_scale_trans)
+        offset = ScaledTranslation(-2.0 / 72.0, 5.0 / 72.0, fig.dpi_scale_trans)
         ax.text(
             0.0,
             1.0,
             f"Faces normal to {key}, n = {pe[key].size:,}",
             transform=ax.transAxes + offset,
-            fontsize=7.5,
+            fontsize=8.5,
             color=fs.INK,
             ha="left",
             va="bottom",
@@ -824,7 +836,7 @@ def plot_peclet_distribution(field: FlowField, path: Path) -> None:
             transform=ax.get_xaxis_transform(),
             ha="left",
             va="top",
-            fontsize=7.5,
+            fontsize=8.5,
             color=color,
         )
         ax.text(
@@ -834,7 +846,7 @@ def plot_peclet_distribution(field: FlowField, path: Path) -> None:
             transform=ax.get_xaxis_transform(),
             ha="right",
             va="top",
-            fontsize=7.5,
+            fontsize=8.5,
             color=fs.INK,
         )
 
