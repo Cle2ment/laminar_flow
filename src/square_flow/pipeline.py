@@ -17,6 +17,8 @@ from .outputs import (
 )
 from .plotting import (
     plot_flow_mask,
+    plot_geometry,
+    plot_peclet_distribution,
     plot_temperature_field,
     plot_temperature_profiles,
     plot_velocity_magnitude,
@@ -193,5 +195,7 @@ def run_case(
             field, temperature, fig_dir / "temperature_profiles.png"
         )
         plot_wall_heat_flux(field, records, fig_dir / "wall_heat_flux.png")
+        plot_geometry(field, fig_dir / "geometry.png")
+        plot_peclet_distribution(field, fig_dir / "peclet_distribution.png")
 
     return case
