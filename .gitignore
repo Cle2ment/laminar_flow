@@ -33,8 +33,10 @@ report/main.pdf
 *.synctex.gz
 *.toc
 *.xdv
+
 # Keep intentional QA logs as review evidence
 !report/figures/qa/*.log
+
 *.bak*
 .mineru-service.lock
 
