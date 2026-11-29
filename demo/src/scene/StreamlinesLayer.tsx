@@ -33,6 +33,10 @@ export const DOT_COUNT = 400;
 const DOT_ARC_SPEED = 0.008;
 /** 动画点沿 +Z 微移，避免与流线共面闪烁。 */
 const DOT_Z_OFFSET = 0.0001;
+/** 逐帧导出时冻结示踪点，避免 GIF 内出现随机抖动。 */
+const FROZEN =
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).has("showcase");
 
 type Vec3 = readonly [number, number, number];
 
@@ -168,7 +172,7 @@ export function Streamlines() {
 
   // 稳态流线的展示动画：按索引沿各条流线推进，与时间步进求解无关。
   useFrame((_, delta) => {
-    if (!visible || built === null) {
+    if (FROZEN || !visible || built === null) {
       return;
     }
     const geometry = dotsRef.current?.geometry;

@@ -54,6 +54,18 @@ body {
   background: var(--bg);
 }
 
+/* 展示导出：隐藏面板、页眉与声明，画布占满窗口 */
+.app--clean {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.app--clean .stage-header,
+.app--clean .panel,
+.app--clean .disclaimer {
+  display: none;
+}
+
 .stage-header {
   position: absolute;
   top: 16px;

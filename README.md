@@ -103,6 +103,8 @@ uv run python ../report/figures/code/reproduce_figures.py
 
 ## 三维演示
 
+![三维演示：给定速度场、稳态温度场与四壁热流的交互视图](docs/demo.gif)
+
 `demo/` 是 Three.js 交互演示，把二维温度场、给定速度流线和四壁热流放在同一场景中，便于答辩查看。深度方向只是展示性挤出，没有求解温度变化。
 
 需要 Node.js 20 或更新版本。数据由仓库内的真实计算结果导出：
@@ -121,7 +123,7 @@ npm run dev        # http://127.0.0.1:5273/
 | `npm run build` | `demo/dist/` | 外部 JS/CSS 与 sourcemap，便于调试；用 `npm run preview` 经 HTTP 查看 |
 | `npm run build:single` | `demo/dist-single/index.html` | 单文件，双击即开，可直接发给别人 |
 
-`dist/index.html` 不能双击：`file://` 下外链脚本会被 CORS 拦掉，页面会是白屏。交互说明与已知限制见 `demo/README.md`。
+`dist/index.html` 不能双击：`file://` 下外链脚本会被 CORS 拦掉，页面会是白屏。交互说明与已知限制见 `demo/README.md`。上方动画由 `demo/scripts/capture_showcase.mjs` 逐帧渲染后合成，不依赖录屏。
 
 ## 验证原则
 

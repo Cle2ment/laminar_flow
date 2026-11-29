@@ -76,6 +76,21 @@ npm run build:single
 
 色标 `cividis` 与 `inferno` 由 matplotlib 直接导出 256 级 sRGB 字节，与报告图件一致，不是手工近似。
 
+## 导出展示动画
+
+`?showcase=1&t=0..1` 会固定相机位置，`?clean=1` 隐藏面板，用于逐帧导出：
+
+```bash
+npm run build
+npx vite preview --outDir dist --port 5276
+node scripts/capture_showcase.mjs --url http://127.0.0.1:5276/ --out .frames --frames 120
+
+# 单一全局调色板，保证首尾帧逐像素一致，GIF 循环无缝
+ffmpeg -y -framerate 12 -i .frames/%04d.png   -vf "fps=10,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none"   -loop 0 ../docs/demo.gif
+```
+
+相机轨迹首尾相接（推进后拉回），`t=0` 与 `t=1` 姿态相同；配合全局调色板，循环处没有跳变。
+
 ## 界面
 
 | 元素 | 行为 |

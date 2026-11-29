@@ -67,3 +67,4 @@ demo/public/data/
 # Standalone single-file build inputs and output
 demo/.generated/
 demo/dist-single/
+demo/.frames/

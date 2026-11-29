@@ -13,6 +13,8 @@ import { Panel } from "./ui/Panel";
 
 const CASE_TITLE = "给定流场下方形障碍物绕流的稳态对流传热";
 const CASE_META = "阻塞比 1/3｜Re_B = 20｜网格 48×192";
+/** 导出展示图时隐藏面板与页眉，画布铺满窗口。 */
+const CLEAN = new URLSearchParams(window.location.search).has("clean");
 
 export default function App() {
   const data = useDemoStore((state) => state.data);
@@ -40,7 +42,7 @@ export default function App() {
   }, [setData, setError]);
 
   return (
-    <div className="app">
+    <div className={CLEAN ? "app app--clean" : "app"}>
       <main className="stage">
         <header className="stage-header">
           <h1 className="stage-title">{data?.manifest.case ?? CASE_TITLE}</h1>
