@@ -26,6 +26,7 @@ code/
 ├── README.md
 └── AGENTS.md
 ../report/                           # LaTeX 报告源文件与 PDF（不在本仓库内）
+└── ../report/figures/               # 正式图件、绘图源码快照与复现脚本（不在本仓库内）
 ../references/                       # 任务书和模板（不上传 origin）
 ```
 
@@ -73,7 +74,7 @@ cd ../report && latexindent -s -wd -l=../code/latexindent.yaml main.tex
 | `outputs/summary.json` | 网格、温度极值、四壁热流、平均 Nu 和能量收支 |
 | `outputs/wall_heat_flux.csv` | 四壁局部热流及积分所需信息 |
 | `outputs/report_values.tex` | 报告引用的统一数值宏，不应手工编辑 |
-| `outputs/figures/*.png` | 流固掩码、速度、温度、截面及壁面热流图 |
+| `outputs/figures/*.{pdf,png}` | 七组图：几何、掩码、速度、温度、截面、壁面热流和 Pe 分布 |
 
 所有换热量均按二维模型的单位深度给出，单位为 `W/m`。全域能量残差定义为
 
@@ -82,6 +83,18 @@ R_E = Q_wall + Q_in_convection + Q_in_diffusion - Q_out_convection
 ```
 
 其中入口扩散项不可省略；出口仅令扩散通量为零，对流通量仍保留。
+
+## 正式图件归档
+
+报告使用的七组 PDF/PNG、绘图源码快照和审计记录统一保存在 `../report/figures/`，LaTeX 直接引用其中的矢量 PDF。`outputs/figures/` 是工作输出目录，不是最终报告的图件路径。
+
+修改绘图代码后，在 `code/` 运行：
+
+```bash
+uv run python ../report/figures/code/reproduce_figures.py
+```
+
+该命令会重算算例、同步全部图件与 QA 记录，并刷新 `report/figures/code/` 中的源码快照和哈希清单。绘图使用 Python/Matplotlib，PDF 保留可编辑文字，PNG 为 300 dpi 预览。
 
 ## 编译技术报告
 

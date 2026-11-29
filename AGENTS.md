@@ -9,6 +9,7 @@
 - `outputs/` 是可重算生成目录，不提交，也不手工编辑。
 - `../references/` 含任务书和模板，不得复制进仓库或提交。
 - `../report/` 含正式 LaTeX 报告，位于本仓库之外；随作业交付，但不要擅自移动进 `code/`。
+- 报告实际使用的图件、绘图源码快照和复现脚本统一保存在 `../report/figures/`；修改绘图后必须同步该目录。
 
 ## 开发环境与编辑器
 
@@ -49,6 +50,10 @@ cd ../report && latexindent -s -wd -l=../code/latexindent.yaml main.tex
 ```bash
 uv run --extra dev pytest
 uv run square-flow
+
+# 重算并同步报告图件、源码快照和审计记录
+uv run python ../report/figures/code/reproduce_figures.py
+
 cd ../report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
@@ -58,6 +63,7 @@ cd ../report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.te
 2. 修改离散、边界或后处理后，还必须完整重算并检查实际输出，不能只看退出码。
 3. 修改 TeX 后必须重编译，检查 Overfull、Underfull、未解析引用及页面布局。
 4. 报告数值只能来自 `outputs/report_values.tex`；重算后同步重建报告。
+5. 修改 `plotting.py` 或 `figure_style.py` 后，运行图件复现脚本同步 `../report/figures/`，不得让报告继续引用旧图或临时输出路径。
 
 ## 数值约定
 
