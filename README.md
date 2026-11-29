@@ -20,6 +20,7 @@ code/
 ├── outputs/                         # 运行后生成，已被 Git 忽略
 ├── laminar_flow.code-workspace      # Python + LaTeX 多根工作区
 ├── ruff.toml                        # Python 格式化与 lint 规则
+├── pyrightconfig.json               # Pylance/Pyright 类型检查规则
 ├── latexindent.yaml                 # TeX 缩进规则
 ├── pyproject.toml
 ├── README.md
@@ -58,6 +59,7 @@ square-flow
 ```bash
 uv run --extra dev ruff format src tests
 uv run --extra dev ruff check src tests
+uv run --extra dev pyright
 cd ../report && latexindent -s -wd -l=../code/latexindent.yaml main.tex
 ```
 

@@ -22,7 +22,7 @@ code laminar_flow.code-workspace
 
 ## 格式化与静态检查
 
-规则文件：`ruff.toml`、`latexindent.yaml`、`.editorconfig`；换行约束见 `.gitattributes`。
+规则文件：`ruff.toml`、`pyrightconfig.json`、`latexindent.yaml`、`.editorconfig`；换行约束见 `.gitattributes`。
 
 ```bash
 # Python：统一格式与 import 顺序
@@ -32,12 +32,13 @@ uv run --extra dev ruff check --fix src tests
 # 提交前只读检查
 uv run --extra dev ruff format --check src tests
 uv run --extra dev ruff check src tests
+uv run --extra dev pyright
 
 # TeX：两个空格缩进，不自动改写断行
 cd ../report && latexindent -s -wd -l=../code/latexindent.yaml main.tex
 ```
 
-- Python：Ruff，88 列、4 空格、双引号、LF。
+- Python：Ruff，88 列、4 空格、双引号、LF；Pyright 使用 `pyrightconfig.json` 中的同一 `.venv` 和 `src/` 路径。
 - TeX：latexindent，2 空格；不得启用自动换行或一句一行。
 - 不要用 Black、Prettier 或其他格式化器处理 Python/TeX。
 - 不要格式化 `outputs/report_values.tex` 等生成文件。
@@ -53,7 +54,7 @@ cd ../report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.te
 
 无 uv 时，先执行 `python -m pip install -e ".[dev]"`，再使用 `ruff`、`pytest` 和 `square-flow`。
 
-1. 修改 Python 后必须运行 Ruff 检查和 pytest。
+1. 修改 Python 后必须运行 Ruff、Pyright 和 pytest，不能用忽略诊断或 `cast` 掩盖可空值/类型错误。
 2. 修改离散、边界或后处理后，还必须完整重算并检查实际输出，不能只看退出码。
 3. 修改 TeX 后必须重编译，检查 Overfull、Underfull、未解析引用及页面布局。
 4. 报告数值只能来自 `outputs/report_values.tex`；重算后同步重建报告。
