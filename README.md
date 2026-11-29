@@ -27,7 +27,7 @@ code/
 
 ## 环境与运行
 
-推荐 Python 3.11 或更新版本，并使用 [uv](https://docs.astral.sh/uv/)：
+推荐 Python 3.12 或更新版本，并使用 [uv](https://docs.astral.sh/uv/)：
 
 ```bash
 cd code
