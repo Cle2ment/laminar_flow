@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402  (backend must be set first)
 import numpy as np  # noqa: E402
 from matplotlib.colors import BoundaryNorm, ListedColormap  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.patches import Patch, Rectangle  # noqa: E402
 
 from .field import FlowField  # noqa: E402
 
@@ -54,15 +54,26 @@ def _finish(fig, ax, path: Path, obstacle: bool, field: FlowField | None) -> Non
 
 
 def plot_flow_mask(field: FlowField, path: Path) -> None:
-    """Fluid/solid cell classification on the computational grid."""
+    """Fluid/solid cell classification (plain patch legend, no area colour bar)."""
     data = np.where(field.fluid, 1.0, 0.0)
-    cmap = ListedColormap(["#c8c8c8", "#9ecae1"])
-    norm = BoundaryNorm([-0.5, 0.5, 1.5], cmap.N)
+    cmap = ListedColormap(["#c8c8c8", "#9ecae1"])  # index 0 = solid, 1 = fluid
     fig, ax = plt.subplots(figsize=(10.0, 3.4))
-    mesh = ax.pcolormesh(field.x_faces, field.y_faces, data, cmap=cmap, norm=norm)
-    bar = fig.colorbar(mesh, ax=ax, ticks=[0.25, 0.75], fraction=0.035)
-    bar.ax.set_yticklabels(["solid", "fluid"])
-    ax.set_title("Computational grid and solid obstacle")
+    ax.pcolormesh(
+        field.x_faces,
+        field.y_faces,
+        data,
+        cmap=cmap,
+        norm=BoundaryNorm([-0.5, 0.5, 1.5], cmap.N),
+    )
+    ax.legend(
+        handles=[
+            Patch(facecolor="#9ecae1", label=f"fluid ({field.fluid_count} cells)"),
+            Patch(facecolor="#c8c8c8", label=f"solid ({field.solid_count} cells)"),
+        ],
+        loc="upper right",
+        framealpha=0.9,
+    )
+    ax.set_title("Fluid and solid cell mask")
     _finish(fig, ax, path, obstacle=True, field=field)
 
 
@@ -131,7 +142,9 @@ def plot_temperature_profiles(
     ax.set_ylabel("T [K]")
     ax.set_ylim(field.T_in - 0.5, field.T_wall + 0.5)
     ax.set_title("Temperature profiles at downstream sections")
-    ax.legend()
+    # Upper right is empty in this figure (curves peak near 307 K); only the
+    # T_wall reference line passes behind the legend box.
+    ax.legend(loc="upper right")
     fig.tight_layout()
     fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
@@ -155,9 +168,15 @@ def plot_wall_heat_flux(field: FlowField, records: list[dict], path: Path) -> No
     ax_v.set_ylabel("q'' [W/m$^2$]")
     ax_v.set_title("Vertical obstacle walls")
     ax_v.legend()
+    # bottom/top nearly coincide: dashed top with square markers keeps both
+    # curves distinguishable where they overlap.
+    horizontal_style = {
+        "bottom": {"linestyle": "-", "marker": "o"},
+        "top": {"linestyle": "--", "marker": "s"},
+    }
     for side in ("bottom", "top"):
         x, q = by_side[side]
-        ax_h.plot(x, q, marker="o", markersize=3, label=f"{side} wall")
+        ax_h.plot(x, q, markersize=3, label=f"{side} wall", **horizontal_style[side])
     ax_h.set_xlabel("x [m]")
     ax_h.set_ylabel("q'' [W/m$^2$]")
     ax_h.set_title("Horizontal obstacle walls")
