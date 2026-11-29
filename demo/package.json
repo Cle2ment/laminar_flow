@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && node scripts/build_single.mjs",
-    "preview": "vite preview",
+    "preview": "vite preview --outDir dist",
     "test": "vitest run",
     "build:single": "node scripts/build_single.mjs",
     "build:multi": "tsc --noEmit && vite build"
