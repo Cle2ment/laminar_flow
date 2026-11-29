@@ -11,7 +11,7 @@ import pytest
 import scipy.sparse as sp
 
 from conftest import make_field
-from square_flow.assembly import assemble_system, index_map, iter_faces
+from square_flow.assembly import assemble_system, iter_faces
 
 
 def _dense(field):
@@ -140,7 +140,6 @@ def test_wall_dirichlet_half_grid_distance():
     ls = assemble_system(field)
     m = ls.matrix.toarray()
     d_half = field.k * field.dy / (0.5 * field.dx)
-    c_adv = field.rho * field.cp * 2.0 * field.dy
     d_int = field.k * field.dy / field.dx
 
     # Fluid cell just west of the solid block, row 1: west internal (inflow,

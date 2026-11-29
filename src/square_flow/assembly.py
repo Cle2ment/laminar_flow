@@ -152,32 +152,32 @@ def iter_faces(field: FlowField) -> Iterator[Face]:
                     )
 
     # Horizontal faces (v-velocity).
-    for l in range(ny + 1):
+    for j in range(ny + 1):
         for i in range(nx):
-            v = float(field.v_face[l, i])
-            south = l > 0 and bool(fluid[l - 1, i])
-            north = l < ny and bool(fluid[l, i])
+            v = float(field.v_face[j, i])
+            south = j > 0 and bool(fluid[j - 1, i])
+            north = j < ny and bool(fluid[j, i])
             if south and north:
                 yield Face(
                     kind="internal",
                     orientation="y",
-                    p=int(idx[l - 1, i]),
-                    q=int(idx[l, i]),
+                    p=int(idx[j - 1, i]),
+                    q=int(idx[j, i]),
                     convection=rho_cp * v * dx,
                     diffusion=kcond * dx / dy,
                     boundary_T=_NAN,
                     area=dx,
                     delta=dy,
                     x=float(xc[i]),
-                    y=float(y_faces[l]),
+                    y=float(y_faces[j]),
                 )
             elif south or north:
-                p = int(idx[l - 1, i]) if south else int(idx[l, i])
+                p = int(idx[j - 1, i]) if south else int(idx[j, i])
                 sign = (
                     1.0 if south else -1.0
                 )  # face lies north of p iff p is the south cell
                 conv = sign * rho_cp * v * dx
-                if l == 0 or l == ny:
+                if j == 0 or j == ny:
                     # Adiabatic channel walls: no flux of any kind (the
                     # prescribed field has zero wall velocity by validation).
                     yield Face(
@@ -191,8 +191,8 @@ def iter_faces(field: FlowField) -> Iterator[Face]:
                         dx,
                         0.0,
                         float(xc[i]),
-                        float(y_faces[l]),
-                        side="bottom" if l == 0 else "top",
+                        float(y_faces[j]),
+                        side="bottom" if j == 0 else "top",
                     )
                 else:
                     yield Face(
@@ -206,7 +206,7 @@ def iter_faces(field: FlowField) -> Iterator[Face]:
                         dx,
                         0.5 * dy,
                         float(xc[i]),
-                        float(y_faces[l]),
+                        float(y_faces[j]),
                         side="bottom" if south else "top",
                     )
 
