@@ -16,11 +16,13 @@ uv run --project code python demo/scripts/export_data.py
 
 ```bash
 npm install
-npm run dev      # 开发服务器
+npm run dev      # 开发服务器，http://127.0.0.1:5273/
 npm run build    # 类型检查 + 静态构建，产物在 demo/dist
-npm run preview  # 预览构建结果
+npm run preview  # 预览构建结果，同一端口
 npm test         # Vitest
 ```
+
+Windows 的 Hyper-V/WSL 会保留 `5130–5229` 端口段，Vite 默认的 5173 正好落在其中，绑定会报 `EACCES`。因此 `vite.config.ts` 固定使用段外的 `5273` 与 IPv4 回环；端口被占用时 Vite 会自动换到下一个可用端口，以终端输出为准。
 
 构建产物必须通过 HTTP 访问。直接双击 `dist/index.html` 时，`fetch` 读取二进制数据会被 `file://` 的 CORS 策略拦住，页面会停在加载状态。
 
