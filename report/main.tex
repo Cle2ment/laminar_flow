@@ -29,6 +29,9 @@
 	\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}
 }
 \linespread{1.5}
+\usepackage{etoolbox}
+% 表格行距不受正文 1.5 倍行距影响，避免表内过于松散
+\AtBeginEnvironment{tabular}{\linespread{1}\selectfont}
 \setlength{\parindent}{2\ccwd}
 \setlength{\parskip}{10pt}
 
@@ -204,7 +207,7 @@
 
 \subsection{物性与计算参数}
 表~\ref{tab:parameters} 汇总输入参数。除几何和边界说明外，计算程序直接读取数据文件内的物性参数。
-\begin{table}[!htbp]
+\begin{table}[!ht]
   \centering
   \caption{几何、流动与热物性参数}
   \label{tab:parameters}
@@ -232,7 +235,7 @@
 
 \subsection{热边界条件}
 表~\ref{tab:boundaries} 给出各边界条件及离散含义。入口定温并不消除入口扩散，能量审计需同时保留入口对流和扩散通量。出口只令扩散通量为零，出流携带的对流能量仍计入收支。
-\begin{table}[!htbp]
+\begin{table}[!ht]
   \centering
   \caption{热边界条件}
   \label{tab:boundaries}
@@ -314,7 +317,7 @@
 
 \subsection{实现验证与物理确认的区别}
 实现验证检查代码是否按预定离散和边界条件运行，物理确认则需要解析解、网格收敛证据或实验数据等外部参照。本题的测试和残差属于前者，未开展实验验证，也未建立网格无关性。表~\ref{tab:verification-scope} 限定各项证据能够支持的判断。
-\begin{table}[!ht]
+\begin{table}[H]
   \centering
   \caption{实现检查的证据范围}
   \label{tab:verification-scope}
@@ -392,7 +395,7 @@
   \label{eq:wall-heat}
 \end{equation}
 式中 $A_f$ 为单位深度下的壁面面积，$Q'$ 的单位为 $\unit{W/m}$。局部热流与积分热流使用同一套相邻单元温度和距离，不从云图色值反算\cite{incropera2011fundamentals}。
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \caption{障碍物四壁向流体的传热量（单位深度）}
   \label{tab:wall-heat}
@@ -441,7 +444,7 @@
 进出口对流通量按绝对温度计算，其量级由入口绝对温度对应的焓流决定。与壁面传热量 \qty[round-mode=figures,round-precision=4]{\ResultsQTotal}{W/m} 相比，这一对流通量很大。进出口质量流量相等时，壁面加热主要由两项大焓流之差体现。式~\eqref{eq:energy-reference} 的分母同样包含这两项，因此 $\varepsilon_E$ 会小于以 $Q'$ 归一的 $|R_E|/Q'$；两种归一化回答的问题不同，本文统一保留四项绝对值之和的定义。
 
 表~\ref{tab:energy-balance} 单独列出入口扩散，避免漏项造成表观误差。壁面热流积分与全域能量闭合是在同一温度场上进行的两种后处理审计，可交叉检查离散通量记录；它们不构成实验验证或完全独立验证。能量残差还应与矩阵残差 \num{\ResultsMatrixResidual} 联合解读，分别对应离散通量闭合和线性方程求解。
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \caption{全域离散能量收支（单位深度）}
   \label{tab:energy-balance}
