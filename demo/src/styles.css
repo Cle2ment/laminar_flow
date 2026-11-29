@@ -1,0 +1,487 @@
+/* 演示前端基础样式：浅灰底、白色面板、细边框，与报告风格一致。
+   不使用深色渐变、发光或装饰性动画。 */
+
+:root {
+  --bg: #f2f4f7;
+  --panel: #ffffff;
+  --border: #d8dee6;
+  --text: #1f2933;
+  --text-muted: #5f6b7a;
+  /* 面板本体 320px，另加两侧 12px 外边距，避免白色卡片贴住画布 */
+  --panel-width: 344px;
+  --footer-height: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-width);
+  grid-template-rows: minmax(0, 1fr) var(--footer-height);
+  height: 100%;
+}
+
+/* 画布区 */
+.stage {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.stage-header {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stage-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.stage-meta {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stage-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+}
+
+.stage-status__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stage-status__detail {
+  margin: 0;
+  max-width: 46ch;
+  color: #9a2f2f;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.stage-status__hint {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stage-status__hint code {
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+}
+
+/* 右侧面板容器：浅灰底上的白色卡片，细边框、8px 圆角，无阴影与装饰性光效 */
+.panel {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+  margin: 12px;
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  scrollbar-width: thin;
+  scrollbar-color: #c8d1dc transparent;
+}
+
+.panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.panel::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #d8dee6;
+}
+
+.panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 底部固定声明 */
+.disclaimer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  margin: 0;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+/* ---------- 面板内容：字号与表格密度接近报告排版 ---------- */
+
+.panel__head {
+  margin: 0;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.panel__meta {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.panel__status {
+  margin: 12px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* 分节：细横线分隔，不留大块空白 */
+.panel-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f4;
+}
+
+.panel-section__title {
+  margin: 0 0 7px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+/* 图层开关：原生 checkbox，两列排布 */
+.layers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.layer input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #1f2937;
+  cursor: pointer;
+}
+
+.layer input[type="checkbox"]:focus-visible {
+  outline: 2px solid #1f2937;
+  outline-offset: 2px;
+}
+
+/* 色标 */
+.legend {
+  margin: 0;
+}
+
+.legend + .legend {
+  margin-top: 12px;
+}
+
+.legend__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.legend__title {
+  color: var(--text);
+}
+
+.legend__unit {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.legend__bar {
+  height: 10px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--panel);
+}
+
+.legend__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: #6b7280;
+  font-size: 10.5px;
+}
+
+.legend__note {
+  margin: 5px 0 0;
+  color: #6b7280;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+/* 紧凑两列表：标签左、数值右，行间细线 */
+.panel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.panel-table th,
+.panel-table td {
+  padding: 3px 0;
+  vertical-align: baseline;
+}
+
+.panel-table th {
+  width: 55%;
+  font-weight: 400;
+  text-align: left;
+  color: var(--text);
+}
+
+.panel-table td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.panel-table tr + tr th,
+.panel-table tr + tr td {
+  border-top: 1px solid #f2f4f7;
+}
+
+.panel-table__sum th,
+.panel-table__sum td {
+  border-top: 1px solid var(--border);
+}
+
+/* 数字、单位与符号：单位同色但更浅，数字等宽对齐 */
+.panel .num {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .unit {
+  color: #6b7280;
+}
+
+.panel .sym {
+  font-style: italic;
+}
+
+.panel sub,
+.panel sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* 下游截面选择：选中只用边框与文字颜色，不加填充色块 */
+.section-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.section-picker__btn {
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: #6b7280;
+  font: inherit;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.section-picker__btn:hover {
+  border-color: #aab5c2;
+  color: var(--text);
+}
+
+.section-picker__btn[aria-pressed="true"] {
+  border-color: #1f2937;
+  color: #1f2937;
+}
+
+.section-picker__btn:focus-visible {
+  outline: 2px solid #1f2937;
+  outline-offset: 1px;
+}
+
+/* 剖面图 */
+.profile-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  overflow: visible;
+}
+
+.profile-chart text {
+  fill: #6b7280;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-chart__axis,
+.profile-chart__tick {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.profile-chart__axis {
+  fill: none;
+}
+
+.profile-chart__label {
+  fill: #6b7280;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* 探针读数 */
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.readout > div {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.readout dt {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.readout dd {
+  margin: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.probe__empty {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.probe__note {
+  margin: 5px 0 0;
+  color: #6b7280;
+  font-size: 11.5px;
+}
+
+/* 来源说明 */
+.panel-source {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #edf0f4;
+}
+
+.panel-source p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+/* ---------- 窄屏：面板移到画布下方，整宽、不覆盖画布 ---------- */
+
+@media (max-width: 899px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 44vh) var(--footer-height);
+  }
+
+  .stage {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .panel {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    padding: 12px 16px 16px;
+  }
+}

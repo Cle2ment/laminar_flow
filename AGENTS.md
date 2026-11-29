@@ -2,13 +2,14 @@
 
 ## 仓库边界
 
-本仓库是一个包含代码与正式报告的可复现课程项目。协作所需内容都在 `code/`、`report/` 和根级配置中；数值输出与最终 PDF 可由仓库内源文件重建。
+本仓库是一个包含代码与正式报告的可复现课程项目。协作所需内容都在 `code/`、`report/`、`demo/` 和根级配置中；数值输出与最终 PDF 可由仓库内源文件重建。
 
 - 发布分支为 `master`，上游为 `origin/master`。
 - `code/data/given_flow_distribution.npz` 是只读原始输入，不得修改。
 - `code/outputs/` 是重算生成目录，不提交，也不手工编辑。
 - `report/main.tex`、`report/report_values.tex`、`report/figures/` 和报告源码随仓库同步；`report/main.pdf` 是本地编译产物，由 Git 忽略。
 - `report/figures/code/` 是绘图源码快照；修改绘图后必须运行复现脚本同步。
+- `demo/` 是 Three.js 静态演示；`demo/public/data/`、`demo/node_modules/`、`demo/dist/` 为生成物，不提交，数据由 `demo/scripts/export_data.py` 重建。
 - 不在源码、配置或文档中写入个人绝对目录。字体通过 `LOCALAPPDATA` 环境变量定位，并提供 Fandol 回退。
 
 ## 开发环境与编辑器

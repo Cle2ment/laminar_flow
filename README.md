@@ -17,6 +17,7 @@
 │   ├── sections/literature_review.tex
 │   ├── research/                         # 文献证据与核验记录
 │   └── figures/                          # 正式图件、绘图源码快照与复现脚本
+├── demo/                                 # Three.js 交互演示，数据由脚本导出
 ├── .vscode/                              # 共享 VS Code 配置
 ├── ruff.toml                              # Python 格式与 lint
 ├── ty.toml                               # ty 类型检查配置
@@ -99,6 +100,17 @@ uv run python ../report/figures/code/reproduce_figures.py
 ```
 
 该脚本重算算例、同步 PDF/PNG、绘图源码快照、QA 记录和哈希清单。报告字体与编译依赖见 `report/README.md`。
+
+## 三维演示
+
+`demo/` 是 Three.js 交互演示，把二维温度场、给定速度流线和四壁热流放在同一场景中，便于答辩查看。深度方向只是展示性挤出，没有求解温度变化。
+
+```bash
+uv run --project code python demo/scripts/export_data.py
+cd demo
+npm install
+npm run dev
+```
 
 ## 验证原则
 

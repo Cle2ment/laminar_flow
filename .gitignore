@@ -53,3 +53,13 @@ report/figures/qa/*.collision-audit.pdf
 Thumbs.db
 
 *.brf
+
+# Node/JS tooling artifacts, ignored at any depth
+node_modules/
+.vite/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Generated demo field data, rebuilt by demo/scripts/export_data.py
+demo/public/data/
