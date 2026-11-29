@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -23,7 +24,7 @@ def make_field(
     dx: float = 1e-3,
     dy: float = 1e-3,
     validation: str = "structural",
-    **scalars,
+    **scalars: Any,
 ) -> FlowField:
     """Build a synthetic FlowField with uniform face velocities.
 
@@ -43,7 +44,7 @@ def make_field(
         u_face[j0 : j1 + 1, i1 + 1] = 0.0
         v_face[j0, i0 : i1 + 1] = 0.0
         v_face[j1 + 1, i0 : i1 + 1] = 0.0
-    params = dict(
+    params: dict[str, Any] = dict(
         u_face=u_face,
         v_face=v_face,
         fluid=fluid,

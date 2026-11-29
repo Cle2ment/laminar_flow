@@ -9,12 +9,12 @@ from scipy.sparse.linalg import spsolve
 __all__ = ["solve_system", "matrix_residual"]
 
 
-def solve_system(matrix: sp.spmatrix, rhs: np.ndarray) -> np.ndarray:
+def solve_system(matrix: sp.csr_array, rhs: np.ndarray) -> np.ndarray:
     """Direct sparse solve of ``A T = b`` (the system is small, n ~ 1e4)."""
-    return spsolve(matrix.tocsc(), rhs)
+    return np.asarray(spsolve(matrix.tocsc(), rhs), dtype=float)
 
 
-def matrix_residual(matrix: sp.spmatrix, rhs: np.ndarray, x: np.ndarray) -> float:
+def matrix_residual(matrix: sp.csr_array, rhs: np.ndarray, x: np.ndarray) -> float:
     """Dimensionless infinity-norm residual of an approximate solution.
 
     Definition::

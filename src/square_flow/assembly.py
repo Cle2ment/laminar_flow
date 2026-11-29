@@ -215,14 +215,16 @@ def iter_faces(field: FlowField) -> Iterator[Face]:
 class LinearSystem:
     """Compressed sparse system ``A T = b`` over the fluid unknowns."""
 
-    matrix: sp.csr_matrix
+    matrix: sp.csr_array
     rhs: np.ndarray
     index_map: np.ndarray
     face_counts: dict[str, int]
 
     @property
     def n_cells(self) -> int:
-        return int(self.matrix.shape[0])
+        # The sparse ``shape`` type resolves unreliably from scipy's sources;
+        # the assembled rhs length is exactly the number of matrix rows.
+        return int(self.rhs.size)
 
 
 def assemble_system(field: FlowField) -> LinearSystem:
@@ -274,7 +276,7 @@ def assemble_system(field: FlowField) -> LinearSystem:
         else:  # pragma: no cover - defensive
             raise ValueError(f"unknown face kind {f.kind!r}")
 
-    matrix = sp.coo_matrix((vals, (rows, cols)), shape=(n, n)).tocsr()
+    matrix = sp.coo_array((vals, (rows, cols)), shape=(n, n)).tocsr()
     return LinearSystem(
         matrix=matrix, rhs=rhs, index_map=index_map(field), face_counts=dict(counts)
     )

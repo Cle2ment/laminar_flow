@@ -121,7 +121,7 @@ def test_closure_against_matrix_equations(real_case):
 def test_m_matrix_on_real_system(real_case):
     case, _ = real_case
     system = assemble_system(case.field)
-    off = system.matrix - sp.diags(system.matrix.diagonal())
+    off = (system.matrix - sp.diags(system.matrix.diagonal())).tocsr()
     assert (off.data <= 0).all()
 
 

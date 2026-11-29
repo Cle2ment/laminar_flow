@@ -62,6 +62,15 @@ class EnergyBalance:
         return self.residual / denom
 
 
+def _wall_side(face: Face) -> str:
+    """Obstacle side of a wall face; wall faces always carry this label."""
+    if face.side is None:
+        raise ValueError(
+            f"{face.kind} face at x={face.x:g}, y={face.y:g} has no wall side"
+        )
+    return face.side
+
+
 def _wall_influx(face: Face, t_p: float) -> float:
     """Heat into the fluid across a Dirichlet boundary face [W/m]."""
     return (
@@ -89,7 +98,7 @@ def energy_balance(field: FlowField, t_flat: np.ndarray) -> EnergyBalance:
         elif f.kind == "outlet":
             q_out_conv += max(f.convection, 0.0) * t_flat[f.p]
         elif f.kind == "wall":
-            q_wall[f.side] += _wall_influx(f, t_flat[f.p])
+            q_wall[_wall_side(f)] += _wall_influx(f, t_flat[f.p])
 
     total = sum(q_wall.values())
     return EnergyBalance(
@@ -114,7 +123,7 @@ def wall_heat_flux_records(field: FlowField, t_flat: np.ndarray) -> list[dict]:
         influx = _wall_influx(f, t_flat[f.p])
         records.append(
             {
-                "wall": f.side,
+                "wall": _wall_side(f),
                 "x_m": f.x,
                 "y_m": f.y,
                 "area_m": f.area,
