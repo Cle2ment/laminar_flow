@@ -10,16 +10,13 @@
 │   ├── data/given_flow_distribution.npz  # 原始输入，只读
 │   ├── src/square_flow/                  # 求解、后处理、绘图与 CLI
 │   ├── tests/                            # 单元测试和真实算例检查
-│   ├── outputs/                          # 重算生成，Git 忽略
 │   └── pyproject.toml
 ├── report/
 │   ├── main.tex                          # 正式报告源文件
 │   ├── report_values.tex                 # 已归档的数值宏，编译所需
-│   ├── main.pdf                          # 本地编译产物，Git 忽略
 │   ├── sections/literature_review.tex
 │   ├── research/                         # 文献证据与核验记录
 │   └── figures/                          # 正式图件、绘图源码快照与复现脚本
-├── references/                           # 任务书和模板，Git 忽略、不上传
 ├── .vscode/                              # 共享 VS Code 配置
 ├── ruff.toml                              # Python 格式与 lint
 ├── pyrightconfig.json                     # 跨 code/report 的类型检查
@@ -30,7 +27,7 @@
 └── AGENTS.md
 ```
 
-`references/` 不进入版本控制；`code/outputs/` 是可重算产物，同样不提交。报告使用的 PDF/PNG 图件、数值宏和绘图源码会随仓库同步；最终 `report/main.pdf` 只在本地生成，不上传 Git。
+仓库直接提供运行所需的代码、输入数据、报告源文件、数值宏和全部矢量图件。数值输出与最终 PDF 由命令在本地生成，协作者不需要预先存在任何构建产物。
 
 ## 快速开始
 
@@ -52,7 +49,7 @@ square-flow
 pytest
 ```
 
-数值输出写入 `code/outputs/`，包括温度 NPZ、汇总 JSON、四壁热流 CSV、报告数值宏和七组图件。所有换热量按单位深度计算，单位为 `W/m`。
+运行求解器会在本地生成 `code/outputs/`，其中包含温度 NPZ、汇总 JSON、四壁热流 CSV、报告数值宏和七幅图。该目录可由输入数据完全重建，不需要从其他协作者获取。所有换热量按单位深度计算，单位为 `W/m`。
 
 ## VS Code
 
@@ -95,7 +92,7 @@ cd report
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-图件全部保存在 `report/figures/`，LaTeX 不引用 `code/outputs/figures/`。绘图代码修改后，从 `code/` 运行：
+报告使用的图件、数值宏和绘图源码均在 `report/` 内，克隆后即可编译。绘图代码修改后，从 `code/` 运行：
 
 ```bash
 uv run python ../report/figures/code/reproduce_figures.py

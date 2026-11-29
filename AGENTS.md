@@ -2,7 +2,7 @@
 
 ## 仓库边界
 
-本仓库是一个包含代码与正式报告的完整课程项目。`references/` 只保存在本地并已被 Git 忽略；`code/`、`report/` 和共享编辑器配置纳入版本管理。
+本仓库是一个包含代码与正式报告的可复现课程项目。协作所需内容都在 `code/`、`report/` 和根级配置中；数值输出与最终 PDF 可由仓库内源文件重建。
 
 - 发布分支为 `master`，上游为 `origin/master`。
 - `code/data/given_flow_distribution.npz` 是只读原始输入，不得修改。
@@ -88,6 +88,6 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ## 提交与结果解释
 
 - 提交前运行相关检查，功能、格式化、图件和文档保持清晰的原子改动。
-- 不提交 `references/`、`code/outputs/`、`report/main.pdf`、`.venv/`、缓存、临时文件或 LaTeX 辅助文件。
+- 不添加课程任务书/模板等外部参考文件；不提交 `code/outputs/`、`report/main.pdf`、`.venv/`、缓存、临时文件或 LaTeX 辅助文件。
 - 离散能量守恒不证明网格无关或高阶精度。当前只有一套网格，不得宣称网格无关解。
 - 讨论精度时明确一阶迎风数值耗散、近壁半网格温差近似及固定二维流场的限制。

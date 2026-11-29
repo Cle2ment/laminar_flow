@@ -4,7 +4,7 @@
 
 - 写作范围：`main.tex`、`sections/`、`README.md` 与本文件；未改动 `research/`、`code/` 或生成数值，未提交。
 - 保留课程模板：封面空栏、六个一级章标题、Letter 页边距、字体字号、1.5 倍行距及页码规则不变。
-- 主结果仍读取 `../code/outputs/report_values.tex`。正文用 `siunitx` 舍入显示，表格保留完整结果宏。
+- 主结果读取报告目录内归档的 `report_values.tex`。正文用 `siunitx` 舍入显示，表格保留完整结果宏。
 - 1.2 综述已按最终文献证据完成，无待整合占位。参考文献共 12 条，原 4 条均保留，Patankar 仅有一个条目，新文献题录和 DOI 取自 `research/references.bib`。
 - 正文图件统一引用 `figures/` 下的七个本地 PDF；绘图源码、复现脚本、QA 记录和清单已归入 `figures/code/`、`figures/qa/` 与 `figures/manifest.json`。`main.pdf` 已按当前本地图件完成最终集成编译。
 - `nature-writing`、`nature-polishing`、`humanizer` 的技能加载在当前子会话中均被权限拒绝；本记录按任务指定的证据链、段落职责、术语账本和 claim–evidence–boundary 方法执行，不声称已完成技能加载。
@@ -68,7 +68,7 @@
 - 图题注明面板、坐标或热流单位、单位深度及必要定义；正文主结果采用合理有效位，表格保留完整宏。
 - 明确 Sohankar 的出口研究仅作为域长敏感性动机，不能据此判断本题 $L/H=4$ 足够或不足；单元雷诺数与单元面佩克莱数不直接比较。
 - 明确两套独立离散互验不能替代网格收敛研究，高阶格式需要另查有界性，单网格不能计算 GCI。
-- `README.md` 增加七幅图和绘图源码的本地保留规则；最终报告不再引用 `../code/outputs/figures/`。
+- `README.md` 增加七幅图和绘图源码的归档规则；报告只引用 `report/figures/` 内图件。
 
 ## humanizer 全文检查
 
