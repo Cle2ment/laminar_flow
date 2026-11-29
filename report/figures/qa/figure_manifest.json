@@ -1,0 +1,234 @@
+{
+  "backend": "python (matplotlib 3.11, Agg); no R, no AI-generated imagery",
+  "natural_width_mm": 164.0,
+  "natural_width_note": "report text width = 215.9 - 27 (left) - 24 (right) mm",
+  "fonts": "Arial / Helvetica / DejaVu Sans; body & axis labels 9 pt, tick & legend 8.5 pt, panel letters 10 pt, explicit annotations 8.5-9 pt; pdf.fonttype=42 (editable text); PDF glyph floor 5 pt verified",
+  "palette": "Paul Tol bright categorical + cividis sequential fields (colour-vision-deficiency safe, low saturation)",
+  "coordinate_units": "mm on all spatial axes",
+  "regeneration": "uv run square-flow  (from code/; writes all 14 figure files, no QA tooling required)",
+  "qa_pipeline": {
+    "source_preflight": "validate_figure.py on plotting.py and figure_style.py -> READY FOR VISUAL QA (0 FAIL); log: qa/validate_figure.log",
+    "panel_alignment": "audit_panel_alignment via require_matplotlib_panel_alignment, tolerance 1.5 pt, strict; active when PYTHONPATH points at the QA scripts",
+    "pdf_text_floor": "audit_pdf_text.py --min-pt 5 on every final PDF",
+    "collisions": "audit_figure_collisions.py on every final PDF (JSON + marked overlay in qa/)",
+    "final_size_inspection": "all 7 PNG/PDF pairs inspected at final physical size"
+  },
+  "figures": {
+    "flow_mask": {
+      "files": [
+        "flow_mask.png",
+        "flow_mask.pdf"
+      ],
+      "claim": "The Cartesian FVM grid is carried through unchanged: 8,960 fluid unknown cells and 256 blocked solid cells around the square obstacle.",
+      "panel_roles": [
+        {
+          "id": "single",
+          "role": "grid/mask integrity check"
+        }
+      ],
+      "archetype": "quantitative grid",
+      "size_mm": {
+        "width": 164.0,
+        "height": 54.0
+      },
+      "png_dpi": 300,
+      "data_source": "data/given_flow_distribution.npz via square_flow.field.FlowField (fluid mask, face coordinates)",
+      "qa": {
+        "panel_alignment": "NOT APPLICABLE",
+        "pdf_text_min_pt": 8.5,
+        "pdf_text_below_minimum": 0,
+        "collision_audit": "PASS",
+        "collision_fail": 0,
+        "collision_warn": 0
+      }
+    },
+    "velocity_magnitude": {
+      "files": [
+        "velocity_magnitude.png",
+        "velocity_magnitude.pdf"
+      ],
+      "claim": "The prescribed divergence-free face velocities accelerate around the obstacle corners and form a near-wake deficit; display interpolation to cell centres does not feed back into the discretisation.",
+      "panel_roles": [
+        {
+          "id": "single",
+          "role": "prescribed flow context"
+        }
+      ],
+      "archetype": "quantitative grid",
+      "size_mm": {
+        "width": 164.0,
+        "height": 50.0
+      },
+      "png_dpi": 300,
+      "data_source": "field.u_face/v_face averaged to cell centres for display only (square_flow.plotting)",
+      "qa": {
+        "panel_alignment": "NOT APPLICABLE",
+        "pdf_text_min_pt": 8.5,
+        "pdf_text_below_minimum": 0,
+        "collision_audit": "PASS",
+        "collision_fail": 0,
+        "collision_warn": 0
+      }
+    },
+    "temperature_field": {
+      "files": [
+        "temperature_field.png",
+        "temperature_field.pdf"
+      ],
+      "claim": "a: fluid heats on the obstacle's front face and the thermal wake grows and decays downstream; b: magnified obstacle and near-wake view on the same shared 300-310 K scale.",
+      "panel_roles": [
+        {
+          "id": "a",
+          "role": "full-domain context (complete grid, nothing cropped out)"
+        },
+        {
+          "id": "b",
+          "role": "magnified heating location and near wake, x = 15-60 mm, y = 5-25 mm"
+        }
+      ],
+      "archetype": "quantitative grid",
+      "size_mm": {
+        "width": 164.0,
+        "height": 37.0
+      },
+      "png_dpi": 300,
+      "data_source": "solved temperature field (outputs/temperature.npz; run_case solution of the assembled system)",
+      "qa": {
+        "panel_alignment": "PASS",
+        "pdf_text_min_pt": 8.5,
+        "pdf_text_below_minimum": 0,
+        "collision_audit": "PASS",
+        "collision_fail": 0,
+        "collision_warn": 0
+      }
+    },
+    "temperature_profiles": {
+      "files": [
+        "temperature_profiles.png",
+        "temperature_profiles.pdf"
+      ],
+      "claim": "Wake temperature decays streamwise: peaks of about 306.8 / 304.0 / 303.2 K at x = 40/60/90 mm, all 48 y samples per section shown.",
+      "panel_roles": [
+        {
+          "id": "single",
+          "role": "quantitative streamwise-decay evidence"
+        }
+      ],
+      "archetype": "quantitative grid",
+      "size_mm": {
+        "width": 164.0,
+        "height": 106.0
+      },
+      "png_dpi": 300,
+      "data_source": "temperature_profile(): exact linear interpolation of cell-centre temperatures at x = 40/60/90 mm",
+      "qa": {
+        "panel_alignment": "NOT APPLICABLE",
+        "pdf_text_min_pt": 8.5,
+        "pdf_text_below_minimum": 0,
+        "collision_audit": "PASS",
+        "collision_fail": 0,
+        "collision_warn": 0
+      }
+    },
+    "wall_heat_flux": {
+      "files": [
+        "wall_heat_flux.png",
+        "wall_heat_flux.pdf"
+      ],
+      "claim": "Local wall heat flux on all 64 obstacle-wall faces; corner peaks dominate and the per-side integrals reproduce Q'_west = 1.28, Q'_east = 0.31, Q'_bottom = Q'_top = 0.79 W/m.",
+      "panel_roles": [
+        {
+          "id": "vertical",
+          "role": "west/east walls vs y"
+        },
+        {
+          "id": "horizontal",
+          "role": "bottom/top walls vs x (coinciding curves separated by linestyle+marker)"
+        }
+      ],
+      "archetype": "quantitative grid",
+      "size_mm": {
+        "width": 164.0,
+        "height": 55.0
+      },
+      "png_dpi": 300,
+      "data_source": "postprocess.wall_heat_flux_records (64 faces; identical to outputs/wall_heat_flux.csv)",
+      "qa": {
+        "panel_alignment": "PASS",
+        "pdf_text_min_pt": 8.5,
+        "pdf_text_below_minimum": 0,
+        "collision_audit": "PASS",
+        "collision_fail": 0,
+        "collision_warn": 0
+      }
+    },
+    "geometry": {
+      "files": [
+        "geometry.png",
+        "geometry.pdf"
+      ],
+      "claim": "Physical model and thermal boundary conditions: L x H channel, isothermal obstacle (side B, centred at x_c), prescribed inlet U_in at T_in, adiabatic top/bottom walls, zero-diffusive-flux outlet, T_w on the four obstacle walls. Schematic only; every labelled number is a case definition value, no data plotted and no invented magnitudes.",
+      "panel_roles": [
+        {
+          "id": "single",
+          "role": "schematic-led setup definition"
+        }
+      ],
+      "archetype": "schematic-led composite",
+      "size_mm": {
+        "width": 164.0,
+        "height": 60.0
+      },
+      "png_dpi": 300,
+      "data_source": "case geometry/BC scalars from data/given_flow_distribution.npz (L = 120 mm, H = 30 mm, B = 10 mm, x_c = 30 mm, T_in = 300 K, T_wall = 310 K)",
+      "qa": {
+        "panel_alignment": "NOT APPLICABLE",
+        "pdf_text_min_pt": 8.5,
+        "pdf_text_below_minimum": 0,
+        "collision_audit": "PASS",
+        "collision_fail": 0,
+        "collision_warn": 0
+      }
+    },
+    "peclet_distribution": {
+      "files": [
+        "peclet_distribution.png",
+        "peclet_distribution.pdf"
+      ],
+      "claim": "Cell Peclet numbers of every internal face (17,648 faces): full distributions by orientation with median 0.97 (x) / 0.02 (y) and maximum 1.9157 (x) / 1.3122 (y); Pe_max ~= 1.92 quantifies the first-order-upwind numerical diffusion discussed in the report.",
+      "panel_roles": [
+        {
+          "id": "a",
+          "role": "faces normal to x (u-fluxes), n = 8,896"
+        },
+        {
+          "id": "b",
+          "role": "faces normal to y (v-fluxes), n = 8,752"
+        }
+      ],
+      "archetype": "quantitative grid",
+      "size_mm": {
+        "width": 164.0,
+        "height": 48.0
+      },
+      "png_dpi": 300,
+      "data_source": "assembly.iter_faces over all internal faces (|C_f|/D_f), same loop and formula as postprocess.max_cell_peclet",
+      "qa": {
+        "panel_alignment": "PASS",
+        "pdf_text_min_pt": 5.95,
+        "pdf_text_below_minimum": 0,
+        "collision_audit": "PASS",
+        "collision_fail": 0,
+        "collision_warn": 0
+      }
+    }
+  },
+  "warn_notes": {
+    "validate_figure.py EXPORT-RASTER (PNG without TIFF)": "Report requires 300 dpi PNG previews and vector PDFs; TIFF submission rasters are not part of this deliverable.",
+    "validate_figure.py RASTER-DPI (300 < 600 default)": "300 dpi is the explicitly requested preview resolution in the task contract.",
+    "validate_figure.py FINAL-WIDTH (164 mm not 89/183)": "164 mm is the report text width (215.9 - 27 - 24 mm); figures are drawn at natural size for \\includegraphics without rescaling.",
+    "alignment verdicts NOT APPLICABLE (5 figures)": "Single plot-area figures (flow_mask, geometry, temperature_profiles, velocity_magnitude) or figures whose only second axes is the excluded colorbar; verdicts recorded per figure in qa/*.alignment.json.",
+    "flow_mask / velocity_magnitude solid-region rendering": "Solid cells carry no unknowns; they are drawn as the grey mask patch (set via colormap bad colour), never as data.",
+    "readability pass (observer feedback)": "Font sizes raised once: body/axis 9 pt, ticks/legends 8.5 pt, panel letters 10 pt, annotations/geometry 8.5-9 pt; no label was shrunk or hidden to pass QA. wall_heat_flux legends use one entry per row to keep the 8.5 pt labels inside the 70 mm panels; top wall keeps dashed + square."
+  }
+}

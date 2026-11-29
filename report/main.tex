@@ -1,0 +1,502 @@
+% !LW recipe = latexmk (xelatex)
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+
+% 页面与字体：复刻报告模板的 Letter 页面、页边距和正文格式。
+\usepackage[paperwidth=215.9mm,paperheight=279.4mm,top=25mm,bottom=25mm,left=27mm,right=24mm]{geometry}
+\newcommand{\ReportFontDir}{$LOCALAPPDATA/Microsoft/Windows/Fonts/}
+\IfFontExistsTF{Times New Roman}{
+	\setmainfont{Times New Roman}
+}{
+	\setmainfont{TeX Gyre Termes}
+}
+\IfFileExists{\ReportFontDir 仿宋_GB2312.TTF}{
+	% 本机用户字体：方正小标宋、方正黑体、仿宋_GB2312
+	\setCJKmainfont{仿宋_GB2312.TTF}[Path=\ReportFontDir, AutoFakeBold=2]
+	\setCJKsansfont{方正黑体.TTF}[Path=\ReportFontDir]
+	\setCJKmonofont{仿宋_GB2312.TTF}[Path=\ReportFontDir]
+	\newCJKfontfamily\reporttitle{方正小标宋简体.TTF}[Path=\ReportFontDir]
+	\newCJKfontfamily\reportsection{方正黑体.TTF}[Path=\ReportFontDir]
+	\setCJKfamilyfont{zhsong}{仿宋_GB2312.TTF}[Path=\ReportFontDir]
+	\setCJKfamilyfont{zhhei}{方正黑体.TTF}[Path=\ReportFontDir]
+}{
+	% 可移植回退字体：TeX Live 自带的 Fandol 字体
+	\setCJKmainfont{FandolFang-Regular.otf}[AutoFakeBold=2]
+	\setCJKsansfont{FandolHei-Regular.otf}
+	\setCJKmonofont{FandolFang-Regular.otf}
+	\newCJKfontfamily\reporttitle{FandolSong-Bold.otf}
+	\newCJKfontfamily\reportsection{FandolHei-Bold.otf}
+	\setCJKfamilyfont{zhsong}{FandolFang-Regular.otf}
+	\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}
+}
+\linespread{1.5}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{10pt}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{siunitx}
+\sisetup{group-digits=none}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\graphicspath{{figures/}}
+\hypersetup{
+  pdftitle={给定流场下方形障碍物绕流的稳态对流传热},
+  pdfsubject={热工基础课程作业},
+  pdfauthor={},
+  bookmarksnumbered=true,
+  hypertexnames=false,
+  colorlinks=false,
+  pdfborder={0 0 0}
+}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+% 一级标题：14 pt、加粗、段前 24 pt、段后 10 pt；二级标题段后同样为正值。
+\ctexset{
+  section={
+    format=\reportsection\fontsize{14pt}{21pt}\selectfont,
+    beforeskip=24pt,
+    afterskip=10pt,
+    afterindent=true,
+    fixskip=true
+  },
+  subsection={
+    format=\reportsection\fontsize{11pt}{16.5pt}\selectfont,
+    beforeskip=10pt,
+    afterskip=10pt,
+    afterindent=true,
+    fixskip=true
+  }
+}
+
+% 目录仅列一级条目，标题居中，使用点线引导页码。
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\cfttoctitlefont}{\hfill\reporttitle\fontsize{14pt}{21pt}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hfill\mbox{}\par}
+\setlength{\cftaftertoctitleskip}{0pt}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{4pt}
+\cftsetindents{section}{0pt}{3em}
+
+% 正文页脚居中页码；封面和目录另行取消页码。
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\pagestyle{fancy}
+
+\newcommand{\memberrow}[3]{#1 & #2 & #3 \\}
+
+% 数值结果由计算程序统一导出；正文仅调整显示有效位，表格保留完整宏。
+\input{report_values.tex}
+
+\begin{document}
+
+% 封面：两个空行后排标题，标题后五个空行排三组成员信息。
+\thispagestyle{empty}
+\pagenumbering{gobble}
+\begin{center}
+	\leavevmode\par
+	\leavevmode\par
+	{\reporttitle\fontsize{22pt}{33pt}\selectfont
+		给定流场下方形障碍物绕流的稳态对流传热\par}
+	\fontsize{12pt}{22pt}\selectfont
+	\leavevmode\par
+	\leavevmode\par
+	\leavevmode\par
+	\renewcommand{\arraystretch}{1.45}
+	\begin{tabular}{@{}l@{\hspace{9mm}}l@{\hspace{9mm}}l@{}}
+		\reportsection 成员 & \reportsection 学号 & \reportsection 任务分工 \\
+		\memberrow{组长：成员甲}{学号甲}{数值求解与统筹}
+		\memberrow{组员：成员乙}{学号乙}{后处理与热流计算}
+		\memberrow{组员：成员丙}{学号丙}{测试与守恒审计}
+		\memberrow{组员：成员丁}{学号丁}{文献检索与综述}
+		\memberrow{组员：成员戊}{学号戊}{绘图与报告排版}
+	\end{tabular}
+\end{center}
+
+\clearpage
+\thispagestyle{empty}
+\tocloftpagestyle{empty}
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\phantomsection
+\addcontentsline{toc}{section}{摘要}
+\section*{摘要}
+本文研究二维矩形通道内恒温方形障碍物在给定稳态不可压层流中的对流传热，阻塞比为 $1/3$，基于障碍物边长和入口平均速度的雷诺数为 20。直接读取 $48\times192$ 网格上的面速度和流固掩码，采用有限体积法求解流体区域内的稳态能量方程，其中扩散项使用中心差分，对流项使用一阶迎风格式。计算得到单位深度四壁总传热量 $Q'=\qty[round-mode=figures,round-precision=4]{\ResultsQTotal}{W/m}$，平均换热系数 $\bar h=\qty[round-mode=figures,round-precision=4]{\ResultsHbar}{W/(m^2.K)}$，平均努塞尔数 $\overline{Nu}_B=\num[round-mode=figures,round-precision=4]{\ResultsNu}$。前壁传热量高于后壁，下游温度剖面的峰值沿程降低并伴随热影响区展宽。计入入口对流、入口扩散和出口对流后，全域能量相对残差为 \num{\ResultsEnergyRelative}，说明当前离散通量闭合。结果适用于给定二维流场、常物性和单一网格条件；数值耗散与近壁网格误差尚未由网格收敛研究量化。
+
+\noindent\textbf{关键词：}给定流场；方形障碍物；稳态对流传热；有限体积法；数值耗散
+
+\section{绪论与问题描述}
+\subsection{工程背景与研究问题}
+通道内的方形构件会改变局部流动和温度梯度，其壁面换热与下游热尾迹见于电子器件冷却、紧凑式换热器及管道内置构件等场景\cite{yang2006heat}。本题给定速度场和几何，关注的核心问题是：在不求解动量方程的条件下，如何守恒地求解能量方程，并由同一温度场获得可核查的壁面热流、平均换热参数和全域能量收支。
+
+研究对象为处于矩形通道中部的恒温方形障碍物。入口流体温度为 \qty{300}{K}，障碍物四壁为 \qty{310}{K}，通道上下壁绝热。速度、流固掩码和物性均由数据文件提供，温度不反馈影响流场。本文据此讨论四壁热流差异、热尾迹沿程变化及数值格式的误差边界。
+
+\subsection{相关研究综述}
+\input{sections/literature_review}
+
+\subsection{本文工作与章节安排}
+本文只在流体单元上建立稳态能量方程。工作内容包括输入数据核查、有限体积离散与稀疏求解、温度及壁面热流后处理，以及矩阵残差和全域能量闭合检查；流场求解、固体导热和共轭传热不在范围内。
+
+第2章定义几何、物性和边界条件，第3章说明离散系数、Python 实现及实现验证的证据范围。第4章分析流场输入、温度分布和局部壁面热流，第5章计算整体换热参数并审计能量收支与数值耗散，第6章归纳发现、适用边界和后续工作。
+
+\section{数学模型与边界条件}
+\subsection{计算几何与给定流场}
+计算区域为长 $L=\qty{0.12}{m}$、高 $H=\qty{0.03}{m}$ 的二维矩形通道，$L/H=4$。方形障碍物边长 $B=\qty{0.01}{m}$，中心位于 $(x_c,y_c)=(\qty{0.03}{m},\qty{0.015}{m})$，几何范围为 $x\in[0.025,0.035]\,\unit{m}$、$y\in[0.010,0.020]\,\unit{m}$，阻塞比为 $\beta=B/H=1/3$。图~\ref{fig:geometry} 标出入口、出口和热边界。所有壁面传热量与能量通量均按垂直于纸面方向的单位深度计算，单位写作 $\unit{W/m}$。
+\begin{figure}[H]
+	\centering
+	\includegraphics{figures/geometry.pdf}
+	\caption{二维通道与方形障碍物的几何及热边界（$L=\qty{0.12}{m}$，$H=\qty{0.03}{m}$，$B=\qty{0.01}{m}$，$\beta=1/3$）}
+	\label{fig:geometry}
+\end{figure}
+
+教师提供与计算网格一致的稳态面速度和流固掩码，本文不求解速度或压力。基于入口平均速度 $U_{\mathrm{in}}$ 和障碍物边长的雷诺数为
+\begin{equation}
+	Re_B=\frac{\rho U_{\mathrm{in}}B}{\mu}=20.
+	\label{eq:reynolds}
+\end{equation}
+空气的普朗特数为 $Pr=\mu c_p/k\approx0.696$。式~\eqref{eq:reynolds} 使用入口平均速度，与采用来流速度或入口最大速度的文献定义应加以区分\cite{sohankar1998low,breuer2000accurate}。
+
+\Needspace{7\baselineskip}
+\subsection{模型假设与控制方程}
+模型假设如下：
+\begin{enumerate}
+	\item 流动和传热均为稳态，空气不可压缩且物性为常数，给定流动按层流处理；
+	\item 温度变化不反馈影响速度、密度、黏度和热导率，忽略浮升力；
+	\item 忽略内热源、黏性耗散、辐射换热以及沿通道深度方向的变化；
+	\item 障碍物内部不建立温度未知量，不计算固体导热或流固共轭传热；
+	\item 障碍物四壁均匀恒温，通道上下壁绝热，出口采用零法向扩散通量条件。
+\end{enumerate}
+
+流体区域内的稳态能量方程为
+\begin{equation}
+	\rho c_p\left(u\frac{\partial T}{\partial x}+v\frac{\partial T}{\partial y}\right)
+	=k\left(\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}\right),
+	\label{eq:governing}
+\end{equation}
+式中，$u$、$v$ 分别为 $x$、$y$ 方向速度，$T$ 为温度，$\rho$、$c_p$、$k$ 分别为密度、定压比热和热导率。其守恒形式为
+\begin{equation}
+	\nabla\cdot\left(\rho c_p\boldsymbol{u}T-k\nabla T\right)=0.
+	\label{eq:conservative}
+\end{equation}
+有限体积离散和全域能量收支均以式~\eqref{eq:conservative} 为基础\cite{tao2001numerical,patankar1980numerical}。
+
+\subsection{物性与计算参数}
+表~\ref{tab:parameters} 汇总输入参数。除几何和边界说明外，计算程序直接读取数据文件内的物性参数。
+\begin{table}[!htbp]
+	\centering
+	\caption{几何、流动与热物性参数}
+	\label{tab:parameters}
+	\small
+	\begin{tabular}{@{}p{42mm}p{28mm}p{79mm}@{}}
+		\toprule
+		物理量      & 符号                    & 数值或说明                            \\
+		\midrule
+		通道高度、长度  & $H$、$L$               & \qty{0.03}{m}、\qty{0.12}{m}      \\
+		障碍物边长    & $B$                   & \qty{0.01}{m}，$B/H=1/3$          \\
+		障碍物中心    & $(x_c,y_c)$           & $(\qty{0.03}{m},\qty{0.015}{m})$ \\
+		入口平均速度   & $U_{\mathrm{in}}$     & \qty{0.03}{m/s}                  \\
+		基于边长的雷诺数 & $Re_B$                & 20                               \\
+		空气密度     & $\rho$                & \qty{1.2}{kg/m^3}                \\
+		动力黏度     & $\mu$                 & \qty{1.8e-5}{Pa.s}               \\
+		定压比热     & $c_p$                 & \qty{1005}{J/(kg.K)}             \\
+		热导率      & $k$                   & \qty{0.026}{W/(m.K)}             \\
+		入口温度     & $T_{\mathrm{in}}$     & \qty{300}{K}                     \\
+		障碍物壁温    & $T_w$                 & \qty{310}{K}                     \\
+		网格规模     & $N_y\times N_x$       & $48\times192$                    \\
+		网格尺度     & $\Delta x$、$\Delta y$ & 均匀网格，均为 \qty{0.000625}{m}        \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{热边界条件}
+表~\ref{tab:boundaries} 给出各边界条件及离散含义。入口定温并不消除入口扩散，能量审计需同时保留入口对流和扩散通量。出口只令扩散通量为零，出流携带的对流能量仍计入收支。
+\begin{table}[!htbp]
+	\centering
+	\caption{热边界条件}
+	\label{tab:boundaries}
+	\small
+	\begin{tabular}{@{}p{32mm}p{46mm}p{76mm}@{}}
+		\toprule
+		边界       & 热边界条件                               & 数值处理说明              \\
+		\midrule
+		入口 $x=0$ & $T=T_{\mathrm{in}}=300\,\mathrm{K}$ & 第一类边界；保留入口对流和扩散通量   \\
+		障碍物四壁    & $T=T_w=310\,\mathrm{K}$             & 第一类边界；无穿透，固体单元不参与求解 \\
+		通道上下壁    & $\partial T/\partial n=0$           & 绝热；面扩散系数和对流系数均不贡献   \\
+		出口 $x=L$ & $\partial T/\partial x=0$           & 零扩散通量；保留出口对流通量      \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{数值离散及 Python 实现}
+\subsection{网格、流固掩码与数据接口}
+计算采用 $N_y=48$、$N_x=192$ 的均匀单元中心网格，数组按 $[j,i]$ 排列。数据文件 \path{given_flow_distribution.npz} 中的 \texttt{u\_face}、\texttt{v\_face} 分别为 $(48,193)$ 和 $(49,192)$ 的面速度数组，单位为 $\unit{m/s}$；\texttt{fluid} 为 $(48,192)$ 的布尔掩码；\texttt{x}、\texttt{y} 给出单元中心坐标。网格尺度为
+\begin{equation}
+	\Delta x=\frac{L}{N_x}=\frac{0.12}{192}=\qty{0.000625}{m},\qquad
+	\Delta y=\frac{H}{N_y}=\frac{0.03}{48}=\qty{0.000625}{m}.
+\end{equation}
+障碍物边长对应 16 个网格尺度，几何边界与网格面一致。程序只在 \texttt{fluid=True} 的单元建立未知量，并将二维索引映射为压缩后的稀疏矩阵行号。实际参与求解的流体单元数为 \num{\ResultsCellCount}；固体单元不参与温度统计或云图插值。
+
+\subsection{有限体积离散与面系数}
+对流体单元 $P$ 积分式~\eqref{eq:conservative}，东、西、北、南四个相邻单元分别记为 $E$、$W$、$N$、$S$。定义随坐标正向为正的热容流率与扩散系数：
+\begin{align}
+	F_e & =\rho c_p u_e\Delta y,         & F_w & =\rho c_p u_w\Delta y,         \\
+	F_n & =\rho c_p v_n\Delta x,         & F_s & =\rho c_p v_s\Delta x,         \\
+	D_e & =\frac{k\Delta y}{\delta x_e}, & D_w & =\frac{k\Delta y}{\delta x_w}, \\
+	D_n & =\frac{k\Delta x}{\delta y_n}, & D_s & =\frac{k\Delta x}{\delta y_s}.
+\end{align}
+内部均匀网格上 $\delta x_e=\delta x_w=\Delta x$、$\delta y_n=\delta y_s=\Delta y$。扩散项采用中心差分，对流项采用逐面一阶迎风格式，内部面系数写为
+\begin{align}
+	a_E & =D_e+\max(-F_e,0), & a_W & =D_w+\max(F_w,0), \\
+	a_N & =D_n+\max(-F_n,0), & a_S & =D_s+\max(F_s,0).
+	\label{eq:neighbor-coefficients}
+\end{align}
+单元方程统一表示为
+\begin{equation}
+	a_PT_P=a_ET_E+a_WT_W+a_NT_N+a_ST_S+b_P.
+	\label{eq:cell-equation}
+\end{equation}
+对角元逐面累加扩散贡献和流出对流贡献：
+\begin{equation}
+	a_P=\sum_{\mathrm{faces}}\left[D_f+\max(F_f^{\,\mathrm{out}},0)\right],
+	\label{eq:diagonal}
+\end{equation}
+其中 $F_f^{\,\mathrm{out}}$ 以流出单元 $P$ 为正。对内部面，该写法与式~\eqref{eq:neighbor-coefficients} 及给定速度场的逐单元质量守恒一致；边界面贡献直接累加到 $a_P$ 或 $b_P$，避免产生指向固体或域外的未知量。
+
+单元面佩克莱数定义为 $Pe_f=|F_f|/D_f$，用于衡量离散面上对流与扩散的相对强弱。本算例最大值为 \num{\ResultsPeMax}，第5章结合其分布讨论迎风耗散；该指标不能替代网格收敛研究。
+
+\subsection{边界系数与对角元处理}
+对于定温边界，令边界到相邻单元中心的距离为 $\delta_b$，面面积为单位深度下的 $A_b$，定义
+\begin{equation}
+	D_b=\frac{kA_b}{\delta_b},\qquad
+	A_b^T=D_b+\max(-F_b^{\,\mathrm{out}},0).
+\end{equation}
+该面对对角元和右端项的贡献分别为
+\begin{equation}
+	a_P\leftarrow a_P+D_b+\max(F_b^{\,\mathrm{out}},0),\qquad
+	b_P\leftarrow b_P+A_b^T T_b.
+	\label{eq:dirichlet}
+\end{equation}
+入口取 $T_b=T_{\mathrm{in}}$，障碍物四壁取 $T_b=T_w$。障碍壁面无穿透，故 $F_b^{\,\mathrm{out}}=0$；壁面与相邻单元中心的距离为半个网格尺度，东西壁取 $\Delta x/2$，上下壁取 $\Delta y/2$。每个流固交界面均按式~\eqref{eq:dirichlet} 组装，不在固体内部设置温度未知数。
+
+通道上下绝热壁满足零扩散通量且无穿透，相应面满足 $D_b=F_b=0$。出口令 $D_b=0$ 并保留出流对流通量；本给定数据的所有出口面速度均为正，按零温度梯度令外侧温度等于出口相邻单元温度，将出流迎风贡献并入对角元。出口若出现回流，需要额外热边界信息，程序会将该情形显式判为不适用。各边界由此直接进入稀疏矩阵，无须在求解后覆盖温度值。
+
+\subsection{Python 求解流程}
+程序使用 NumPy 读取面速度、坐标、网格尺度、物性和流固掩码，核查数组形状、单位及障碍物位置。随后逐面计算 $F$ 和 $D$，以 COO 三元组记录稀疏矩阵系数并组装右端向量，再使用 SciPy 稀疏直接法求解 $\boldsymbol{A}\boldsymbol{T}=\boldsymbol{b}$。压缩未知量还原为带固体掩码的二维温度数组后，程序计算温度极值、下游截面剖面、四壁热流和全域能量通量，并统一导出图件与 \texttt{report\_values.tex}。
+
+矩阵求解后的无量纲残差采用无穷范数定义为
+\begin{equation}
+	r_A=\frac{\lVert\boldsymbol{A}\boldsymbol{T}-\boldsymbol{b}\rVert_\infty}{\lVert\boldsymbol{A}\rVert_\infty\lVert\boldsymbol{T}\rVert_\infty+\lVert\boldsymbol{b}\rVert_\infty}.
+	\label{eq:matrix-residual}
+\end{equation}
+其数值为 \num{\ResultsMatrixResidual}。该残差反映代数求解误差，与第5章的离散能量通量残差分别检查不同环节。
+
+\subsection{实现验证与物理确认的区别}
+实现验证检查代码是否按预定离散和边界条件运行，物理确认则需要解析解、网格收敛证据或实验数据等外部参照。本题的测试和残差属于前者，未开展实验验证，也未建立网格无关性。表~\ref{tab:verification-scope} 限定各项证据能够支持的判断。
+\begin{table}[!ht]
+	\centering
+	\caption{实现检查的证据范围}
+	\label{tab:verification-scope}
+	\small
+	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{22mm}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{42mm}@{}}
+		\toprule
+		检查       & 当前证据                                                                 & 能支持的判断               & 不能推出的结论                 \\
+		\midrule
+		自动测试     & 39 项测试覆盖输入、面系数、边界、求解和后处理                                             & 关键实现路径符合预期，修改可受到回归检查 & 模型适用于真实装置，或离散误差已经量化     \\
+		独立基准     & 相同离散约定下的独立参考结果；显式循环复算壁面与进出口通量                                        & 索引、系数组装及后处理汇总与参考结果一致 & 等同于解析解或实验验证，排除共同的模型误差   \\
+		M 矩阵与温度界 & 实算矩阵具有相应符号结构；温度为 $[\num{\ResultsTMin},\num{\ResultsTMax}]\,\unit{K}$ & 系数符号和定温边界实现与离散有界性相符  & 近壁温度梯度、热流和 $Nu$ 已达到网格收敛 \\
+		矩阵残差     & $r_A=\num{\ResultsMatrixResidual}$                                   & 已组装的线性方程得到准确的数值求解    & 截断误差、网格误差或物理建模误差很小      \\
+		离散能量闭合   & $R_E=\qty{\ResultsEnergyResidual}{W/m}$，四项通量纳入审计                     & 同一离散方程的壁面与边界通量记录闭合   & 实验一致性、网格无关性或高阶精度        \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{计算结果与讨论}
+\subsection{流固区域与给定速度场}
+图~\ref{fig:mask} 给出计算网格上的流固掩码。障碍物位于通道中央，边长对应 16 个网格间距，256 个固体单元不建立温度未知量，实际求解 \num{\ResultsCellCount} 个流体单元。后续温度统计排除固体掩码值。
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics{figures/flow_mask.pdf}
+	\caption{流固掩码与方形障碍物位置（流体 8960 单元，固体 256 单元）}
+	\label{fig:mask}
+\end{figure}
+
+速度大小定义为 $|\boldsymbol{U}|=\sqrt{u^2+v^2}$，云图由给定面速度插值到单元中心后绘制，只用于显示。图~\ref{fig:velocity} 显示障碍物上下收缩区域的加速和正后方的低速区。速度场是能量方程的固定输入，云图不构成动量方程求解或流场验证结果。
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics{figures/velocity_magnitude.pdf}
+	\caption{教师给定流场的速度大小 $|\boldsymbol{U}|$（单位：$\unit{m/s}$；面速度插值至单元中心用于显示）}
+	\label{fig:velocity}
+\end{figure}
+
+\subsection{温度场与热尾迹}
+图~\ref{fig:temperature} 的全域温度场和近尾迹放大图显示，\qty{300}{K} 的来流经过 \qty{310}{K} 障碍物后获得热量，高温区从四壁向下游延伸。近壁温度梯度较大，尾迹中心的高温区随下游距离增加而减弱，横向导热使热影响区逐渐展宽。通道上下壁绝热只约束法向温度梯度，壁面附近流体温度可以高于入口温度。
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics{figures/temperature_field.pdf}
+	\caption{稳态温度场：（a）全域；（b）近尾迹区域放大；两面板共用 $300$--$310\,\unit{K}$ 色标，固体区域不参与求解}
+	\label{fig:temperature}
+\end{figure}
+
+流体温度最小值为 \qty{\ResultsTMin}{K}，最大值为 \qty{\ResultsTMax}{K}，处于定温边界给定的 $[300,310]\,\unit{K}$ 内。控制方程保留轴向导热，因此障碍上游的温度可以受到下游热源影响；入口本身仍固定为 \qty{300}{K}。本算例入口扩散积分仅为 \qty{\ResultsQInDiffusion}{W/m}，相对于四壁总传热量很小，净上游导热贡献有限。
+
+\subsection{下游截面温度剖面}
+图~\ref{fig:profiles} 比较 $x=\qty{0.04}{m}$、\qty{0.06}{m} 和 \qty{0.09}{m} 三个截面，分别位于障碍物后缘下游 \qty{0.005}{m}、\qty{0.025}{m} 和 \qty{0.055}{m}。第一条剖面的中部温度最高；沿下游方向，峰值依次降低，剖面趋于平缓，绝热壁附近的温度则有所升高。这反映了热量在通道内的横向再分配，而非热量从绝热壁传入。
+\begin{figure}[H]
+	\centering
+	\includegraphics{figures/temperature_profiles.pdf}
+	\caption{三个下游截面的温度剖面（$x=0.04$、$0.06$、$0.09\,\unit{m}$；$T$ 单位为 $\unit{K}$，$y$ 单位为 $\unit{mm}$）}
+	\label{fig:profiles}
+\end{figure}
+
+三条剖面的峰值均位于通道中部附近，上下两侧呈近似对称。上下壁积分热量也在所示精度下接近，但这类整体特征不能证明给定流场和离散温度场逐点严格对称。温度结果受给定速度与能量方程共同控制，不能据此反推出未重新求解的压力或涡量分布。
+
+\subsection{四壁局部热流分布}
+局部壁面热流密度 $q''$ 以壁面传向流体为正，由壁温与相邻流体单元中心温度的半网格差分计算。图~\ref{fig:wall-flux} 中，西壁为迎风前壁，各位置热流整体高于东壁；来流较冷且前壁附近温差较大，是前壁积分传热量较高的直接原因。东壁处于后方低速区，邻近流体已受热，壁面与流体的温差减小，后壁热流相应较低。
+\begin{figure}[!ht]
+	\centering
+	\includegraphics{figures/wall_heat_flux.pdf}
+	\caption{四壁局部热流密度 $q''$（$\unit{W/m^2}$，向流体为正；积分按单位深度）}
+	\label{fig:wall-flux}
+\end{figure}
+
+上下壁前缘附近的热流较高，沿流向总体下降，后缘附近略有回升。四条壁面的角点附近均出现较大的局部热流，与几何转折处的强温度梯度相符；这些半网格差分值对近壁分辨率较敏感。上下壁曲线和积分热量接近，表明该算例的壁面换热具有近似上下对称性，具体积分结果见表~\ref{tab:wall-heat}。
+
+\section{换热计算与守恒检查}
+\subsection{四壁热流与平均换热参数}
+障碍物四壁向流体的传热量取正。对任一定温壁面 $s$，遍历与固体相邻的流体面，以壁面和单元中心之间的半网格距离计算导热热流：
+\begin{equation}
+	Q'_s=\sum_{f\in s}k\frac{T_w-T_{P(f)}}{\delta_b}A_f,
+	\qquad Q'=Q'_{\mathrm{west}}+Q'_{\mathrm{east}}+Q'_{\mathrm{bottom}}+Q'_{\mathrm{top}}.
+	\label{eq:wall-heat}
+\end{equation}
+式中 $A_f$ 为单位深度下的壁面面积，$Q'$ 的单位为 $\unit{W/m}$。局部热流与积分热流使用同一套相邻单元温度和距离，不从云图色值反算\cite{incropera2011fundamentals}。
+\begin{table}[!htbp]
+	\centering
+	\caption{障碍物四壁向流体的传热量（单位深度）}
+	\label{tab:wall-heat}
+	\begin{tabular}{@{}llc@{}}
+		\toprule
+		壁面     & 位置          & 传热量/($\unit{W/m}$)    \\
+		\midrule
+		西壁（前壁） & $x=x_c-B/2$ & \num{\ResultsQWest}   \\
+		东壁（后壁） & $x=x_c+B/2$ & \num{\ResultsQEast}   \\
+		下壁     & $y=y_c-B/2$ & \num{\ResultsQBottom} \\
+		上壁     & $y=y_c+B/2$ & \num{\ResultsQTop}    \\
+		\midrule
+		合计     & 四壁          & \num{\ResultsQTotal}  \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+四壁换热面积按单位深度计为 $P\times1=4B$，其中 $P=4B=\qty{0.04}{m}$。以入口温差 $\Delta T=T_w-T_{\mathrm{in}}=\qty{10}{K}$ 为参考，平均对流换热系数和基于 $B$ 的平均努塞尔数定义为
+\begin{align}
+	\bar h          & =\frac{Q'}{P(T_w-T_{\mathrm{in}})}, \\
+	\overline{Nu}_B & =\frac{\bar hB}{k}.
+\end{align}
+计算得到 $Q'=\qty[round-mode=figures,round-precision=4]{\ResultsQTotal}{W/m}$、$\bar h=\qty[round-mode=figures,round-precision=4]{\ResultsHbar}{W/(m^2.K)}$、$\overline{Nu}_B=\num[round-mode=figures,round-precision=4]{\ResultsNu}$。这里的平均量是四壁总面积上的整体平均，不等同于四壁各自平均努塞尔数的算术平均。由于本题的 $Re_B$ 使用入口平均速度，$Nu$ 使用入口温差和四壁总面积平均，该数值不能与采用不同雷诺数、特征长度或温差基准的研究直接比较，也不据此计算文献误差百分比。
+
+\subsection{全域能量平衡}
+\Needspace{10\baselineskip}
+稳态且无内热源时，四壁输入流体的热量与净流出通道的能量相平衡。定义入口对流、入口扩散和出口对流能量通量分别为
+\begin{align}
+	Q'_{\mathrm{in,conv}}  & =\rho c_p\int_0^H u(0,y)T_{\mathrm{in}}\,\mathrm{d}y,                     \\
+	Q'_{\mathrm{in,diff}}  & =-k\int_0^H\left.\frac{\partial T}{\partial x}\right|_{x=0}\,\mathrm{d}y,
+	\label{eq:inlet-diffusion}                                                                         \\
+	Q'_{\mathrm{out,conv}} & =\rho c_p\int_0^H u(L,y)T(L,y)\,\mathrm{d}y.
+\end{align}
+入口扩散的正方向取为向计算域内传热，负值表示热量向上游导热并经入口离开计算域。出口扩散通量由边界条件为零，通道上下壁无热量交换。全域离散能量残差写为
+\begin{equation}
+	R_E=Q'+Q'_{\mathrm{in,conv}}+Q'_{\mathrm{in,diff}}-Q'_{\mathrm{out,conv}}.
+	\label{eq:energy-residual}
+\end{equation}
+相对残差定义为 $\varepsilon_E=R_E/Q'_{\mathrm{ref}}$，分母取四个独立能量通量的绝对值之和：
+\begin{equation}
+	Q'_{\mathrm{ref}}=|Q'|+|Q'_{\mathrm{in,conv}}|+|Q'_{\mathrm{in,diff}}|+|Q'_{\mathrm{out,conv}}|.
+	\label{eq:energy-reference}
+\end{equation}
+
+进出口对流通量按绝对温度计算，其量级由入口绝对温度对应的焓流决定。与壁面传热量 \qty[round-mode=figures,round-precision=4]{\ResultsQTotal}{W/m} 相比，这一对流通量很大。进出口质量流量相等时，壁面加热主要由两项大焓流之差体现。式~\eqref{eq:energy-reference} 的分母同样包含这两项，因此 $\varepsilon_E$ 会小于以 $Q'$ 归一的 $|R_E|/Q'$；两种归一化回答的问题不同，本文统一保留四项绝对值之和的定义。
+
+表~\ref{tab:energy-balance} 单独列出入口扩散，避免漏项造成表观误差。壁面热流积分与全域能量闭合是在同一温度场上进行的两种后处理审计，可交叉检查离散通量记录；它们不构成实验验证或完全独立验证。能量残差还应与矩阵残差 \num{\ResultsMatrixResidual} 联合解读，分别对应离散通量闭合和线性方程求解。
+\begin{table}[!htbp]
+	\centering
+	\caption{全域离散能量收支（单位深度）}
+	\label{tab:energy-balance}
+	\begin{tabular}{@{}lc@{}}
+		\toprule
+		项目                            & 数值/($\unit{W/m}$)            \\
+		\midrule
+		四壁向流体传热 $Q'$                  & \num{\ResultsQTotal}         \\
+		入口对流 $Q'_{\mathrm{in,conv}}$  & \num{\ResultsQInConvection}  \\
+		入口扩散 $Q'_{\mathrm{in,diff}}$  & \num{\ResultsQInDiffusion}   \\
+		出口对流 $Q'_{\mathrm{out,conv}}$ & \num{\ResultsQOutConvection} \\
+		\midrule
+		能量残差 $R_E$                    & \num{\ResultsEnergyResidual} \\
+		相对残差 $\varepsilon_E$（无量纲）     & \num{\ResultsEnergyRelative} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{数值耗散与网格分辨率}
+一阶迎风格式以来流方向单元温度构造对流通量，其截断误差会引入数值扩散。沿一维流向作泰勒展开时，等效扩散系数的量级可写为
+\begin{equation}
+	k_{\mathrm{num}}\sim\frac{\rho c_p|u|\Delta x}{2},
+	\qquad \frac{k_{\mathrm{num}}}{k}\approx\frac{Pe_f}{2}.
+	\label{eq:numerical-diffusion}
+\end{equation}
+式~\eqref{eq:numerical-diffusion} 只适用于沿流向的一维量级估计。本算例最大单元面佩克莱数为 \num{\ResultsPeMax}，按该估计对应的 $k_{\mathrm{num}}/k$ 约为 $0.958$。图~\ref{fig:peclet} 还表明，$x$ 法向面的佩克莱数整体高于 $y$ 法向面，最大值出现在 $x$ 法向面。二维绕流包含横向和斜向输运，实际数值扩散具有方向性并随局部速度及网格方向变化，不能把 $0.958$ 当作全域严格有效导热系数之比，也不能据此直接修正壁面热流。
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics{figures/peclet_distribution.pdf}
+	\caption{内部面单元佩克莱数 $Pe_f=|F_f|/D_f$ 的分布：（a）$x$ 法向面；（b）$y$ 法向面。$Pe_f$ 无量纲，全域最大值为 \num{\ResultsPeMax}}
+	\label{fig:peclet}
+\end{figure}
+
+数值耗散会改变壁面附近和尾迹边缘的温度梯度，使 $Q'$ 和 $\overline{Nu}_B$ 偏离网格收敛值，但现有结果不能确定偏差方向。高阶格式可改变截断误差，其温度有界性仍需另行检查。斜迎风方向修正和二次上游插值类别的方法可作为格式对照，具体选择应与网格研究配合\cite{raithby1976skew,leonard1979quick}。
+
+当前网格在障碍物边长方向布置 16 个单元，单元尺度为 \qty{0.000625}{m}，能够表示障碍物几何和主要热尾迹。壁面热流依赖最近单元中心温度，对近壁网格尤其敏感。本题只有一套网格，既不能计算网格收敛指数，也不能由能量残差或独立方法互验推断网格无关性。后续需在至少三套系统加密网格上比较 $Q'$、$\overline{Nu}_B$ 和近壁温度梯度，并按网格收敛研究方法报告离散不确定度\cite{roache1994gci}。
+
+\section{结论与不足}
+在 $Re_B=20$、阻塞比 $1/3$ 的给定流场下，四壁单位深度总传热量为 \qty[round-mode=figures,round-precision=4]{\ResultsQTotal}{W/m}，平均换热系数为 \qty[round-mode=figures,round-precision=4]{\ResultsHbar}{W/(m^2.K)}，平均努塞尔数为 \num[round-mode=figures,round-precision=4]{\ResultsNu}。前壁传热量高于后壁，上下壁贡献接近。热尾迹的截面峰值沿下游降低并趋于平缓，流体温度保持在 $[\num{\ResultsTMin},\num{\ResultsTMax}]\,\unit{K}$ 内。
+
+全域收支计入入口扩散后，能量残差为 \qty{\ResultsEnergyResidual}{W/m}，相对残差为 \num{\ResultsEnergyRelative}；矩阵残差为 \num{\ResultsMatrixResidual}。这些结果支持线性求解和离散通量记录的一致性，尚不能量化一阶迎风、半网格壁温差分及单一网格造成的误差。平均努塞尔数受本题雷诺数和温差定义约束，不与不同定义的研究直接作数值比较。
+
+结论仅适用于固定二维流场、常物性、无浮升力和无固体导热的模型，未覆盖温度对流场的反馈、三维效应及共轭传热。后续应在相同条件下使用至少三套系统加密网格并报告网格收敛指数，再以高阶格式对照检验数值耗散并同步检查温度有界性。出口位置和出口条件的敏感性可另行计算，以判断 $L/H=4$ 对本题的影响；若面向实际构件，还需引入流场求解、固体导热及必要的实验或高精度基准数据。
+
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+	\bibitem{yang2006heat} 杨世铭, 陶文铨. 传热学[M]. 第4版. 北京: 高等教育出版社, 2006.
+	\bibitem{sharma2004square} SHARMA A, ESWARAN V. Heat and fluid flow across a square cylinder in the two-dimensional laminar flow regime[J]. Numerical Heat Transfer, Part A: Applications, 2004, 45(3): 247-269. DOI: \url{https://doi.org/10.1080/10407780490278562}.
+	\bibitem{dhiman2005confined} DHIMAN A, CHHABRA R P, ESWARAN V. Flow and heat transfer across a confined square cylinder in the steady flow regime: Effect of Peclet number[J]. International Journal of Heat and Mass Transfer, 2005, 48(21-22): 4598-4614. DOI: \url{https://doi.org/10.1016/j.ijheatmasstransfer.2005.04.033}.
+	\bibitem{aboueian2015blockage} ABOUEIAN-JAHROMI J, HOSSEIN NEZHAD A, BEHZADMEHR A. Effects of blockage ratio and Prandtl number on steady flow and heat transfer around an inclined square cylinder[J]. Heat Transfer Research, 2015, 46(6): 541-562. DOI: \url{https://doi.org/10.1615/HeatTransRes.2015005128}.
+	\bibitem{sohankar1998low} SOHANKAR A, NORBERG C, DAVIDSON L. Low-Reynolds-number flow around a square cylinder at incidence: Study of blockage, onset of vortex shedding and outlet boundary condition[J]. International Journal for Numerical Methods in Fluids, 1998, 26(1): 39-56. DOI: \url{https://doi.org/10.1002/(SICI)1097-0363(19980115)26:1<39::AID-FLD623>3.0.CO;2-P}.
+	\bibitem{breuer2000accurate} BREUER M, BERNSDORF J, ZEISER T, et al. Accurate computations of the laminar flow past a square cylinder based on two different methods: Lattice-Boltzmann and finite-volume[J]. International Journal of Heat and Fluid Flow, 2000, 21(2): 186-196. DOI: \url{https://doi.org/10.1016/S0142-727X(99)00081-8}.
+	\bibitem{tao2001numerical} 陶文铨. 数值传热学[M]. 第2版. 西安: 西安交通大学出版社, 2001.
+	\bibitem{patankar1980numerical} PATANKAR S V. Numerical Heat Transfer and Fluid Flow[M]. New York: Hemisphere Publishing Corporation, 1980.
+	\bibitem{raithby1976skew} RAITHBY G D. Skew upstream differencing schemes for problems involving fluid flow[J]. Computer Methods in Applied Mechanics and Engineering, 1976, 9(2): 153-164. DOI: \url{https://doi.org/10.1016/0045-7825(76)90058-X}.
+	\bibitem{leonard1979quick} LEONARD B P. A stable and accurate convective modelling procedure based on quadratic upstream interpolation[J]. Computer Methods in Applied Mechanics and Engineering, 1979, 19(1): 59-98. DOI: \url{https://doi.org/10.1016/0045-7825(79)90034-3}.
+	\bibitem{roache1994gci} ROACHE P J. Perspective: A method for uniform reporting of grid refinement studies[J]. Journal of Fluids Engineering, 1994, 116(3): 405-413. DOI: \url{https://doi.org/10.1115/1.2910291}.
+	\bibitem{incropera2011fundamentals} INCROPERA F P, DEWITT D P, BERGMAN T L, et al. Fundamentals of Heat and Mass Transfer[M]. 7th ed. Hoboken: Wiley, 2011.
+\end{thebibliography}
+
+\end{document}

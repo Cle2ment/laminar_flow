@@ -1,7 +1,7 @@
 # Unified formatter and linter settings used by the LSP and CI-style runs.
 target-version = "py312"
 line-length = 88
-src = ["src", "tests"]
+src = ["code/src", "code/tests"]
 
 [format]
 quote-style = "double"

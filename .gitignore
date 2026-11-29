@@ -1,19 +1,53 @@
+# Local task/agent state
+.slim/deepwork/
+
+# Unsynchronised course references
+references/
+
 # Python environments and caches
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 *.egg-info/
 build/
 dist/
 
-# Generated numerical artifacts (kept locally, reproducible from data/)
-outputs/
+# Reproducible numerical outputs
+code/outputs/
+
+# Locally compiled PDF; report sources and figure PDFs remain tracked
+report/main.pdf
+
+# LaTeX transient files (QA logs under report/figures/qa are kept)
+report/*.aux
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.toc
+report/*.xdv
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
+report/build/
+report/sections/*.aux
+report/sections/*.log
+*.bak*
+indent.log
+.mineru-service.lock
+
+# Shared VS Code settings are tracked despite the user's global ignore rule
+!.vscode/
+!.vscode/**
+
+# QA diagnostic overlays are not paper figures
+report/figures/qa/*.collision-audit.pdf
 
 # Editors and operating systems
-.vscode/
 .idea/
 .DS_Store
 Thumbs.db

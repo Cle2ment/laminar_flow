@@ -1,69 +1,79 @@
 # AGENTS.md
 
-## 项目与仓库边界
+## 仓库边界
 
-本仓库只求解教师给定速度场上的稳态能量方程，不实现流场、SIMPLE 或共轭传热。
+本仓库是一个包含代码与正式报告的完整课程项目。`references/` 只保存在本地并已被 Git 忽略；`code/`、`report/` 和共享编辑器配置纳入版本管理。
 
-- 发布分支为 `master`，上游为 `origin/master`；协作修改使用短生命周期功能分支和原子提交。
-- `data/given_flow_distribution.npz` 是只读原始输入，不得修改。
-- `outputs/` 是可重算生成目录，不提交，也不手工编辑。
-- `../references/` 含任务书和模板，不得复制进仓库或提交。
-- `../report/` 含正式 LaTeX 报告，位于本仓库之外；随作业交付，但不要擅自移动进 `code/`。
-- 报告实际使用的图件、绘图源码快照和复现脚本统一保存在 `../report/figures/`；修改绘图后必须同步该目录。
+- 发布分支为 `master`，上游为 `origin/master`。
+- `code/data/given_flow_distribution.npz` 是只读原始输入，不得修改。
+- `code/outputs/` 是重算生成目录，不提交，也不手工编辑。
+- `report/main.tex`、`report/report_values.tex`、`report/figures/` 和报告源码随仓库同步；`report/main.pdf` 是本地编译产物，由 Git 忽略。
+- `report/figures/code/` 是绘图源码快照；修改绘图后必须运行复现脚本同步。
+- 不在源码、配置或文档中写入个人绝对目录。字体通过 `LOCALAPPDATA` 环境变量定位，并提供 Fandol 回退。
 
 ## 开发环境与编辑器
 
-在 `code/` 执行 `uv sync --extra dev` 创建环境。VS Code 应打开共享多根工作区：
+在 `code/` 执行：
 
 ```bash
-code laminar_flow.code-workspace
+uv sync --extra dev
 ```
 
-工作区同时加载 `code/` 和 `../report/`，固定 Python 解释器、`src/` 导入路径、pytest、Ruff 和 LaTeX Workshop 配置。不要使用个人全局格式化器覆盖项目规则。
+VS Code 从仓库根目录打开：
+
+```bash
+code .
+```
+
+根级 `.vscode/settings.json` 固定 Python 解释器、`src/` 导入路径、pytest、Ruff 和 LaTeX Workshop。不要用个人全局格式化器覆盖项目规则。
 
 ## 格式化与静态检查
 
-规则文件：`ruff.toml`、`pyrightconfig.json`、`latexindent.yaml`、`.editorconfig`；换行约束见 `.gitattributes`。
+全局规则：`.editorconfig`、`.gitattributes`、`latexindent.yaml`。
+Python 规则：`ruff.toml`、`pyrightconfig.json`。
 
 ```bash
-# Python：统一格式与 import 顺序
+cd code
+
+# Python
 uv run --extra dev ruff format src tests
 uv run --extra dev ruff check --fix src tests
-
-# 提交前只读检查
 uv run --extra dev ruff format --check src tests
 uv run --extra dev ruff check src tests
 uv run --extra dev pyright
 
-# TeX：两个空格缩进，不自动改写断行
-cd ../report && latexindent -s -wd -l=../code/latexindent.yaml main.tex
+# TeX
+cd ../report
+latexindent -s -wd -l=../latexindent.yaml main.tex
 ```
 
-- Python：Ruff，88 列、4 空格、双引号、LF；Pyright 使用 `pyrightconfig.json` 中的同一 `.venv` 和 `src/` 路径。
-- TeX：latexindent，2 空格；不得启用自动换行或一句一行。
-- 不要用 Black、Prettier 或其他格式化器处理 Python/TeX。
-- 不要格式化 `outputs/report_values.tex` 等生成文件。
-- 清理 latexindent 生成的 `.bak*` 和 `indent.log`，不要提交。
+- Python：Ruff，88 列、4 空格、双引号、LF。
+- TeX：latexindent，2 空格，不自动改写断行。
+- 不使用 Black、Prettier 格式化 Python/TeX。
+- 不格式化 `code/outputs/report_values.tex` 等生成文件。
+- 清理 latexindent 生成的 `.bak*` 和 `indent.log`。
 
 ## 测试、计算与报告
 
 ```bash
+cd code
 uv run --extra dev pytest
 uv run square-flow
 
-# 重算并同步报告图件、源码快照和审计记录
+# 重算并同步报告图件、源码快照和 QA 记录
 uv run python ../report/figures/code/reproduce_figures.py
 
-cd ../report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+cd ../report
+latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-无 uv 时，先执行 `python -m pip install -e ".[dev]"`，再使用 `ruff`、`pytest` 和 `square-flow`。
+无 uv 时，在 `code/` 执行 `python -m pip install -e ".[dev]"`，再使用 `ruff`、`pytest` 和 `square-flow`。
 
-1. 修改 Python 后必须运行 Ruff、Pyright 和 pytest，不能用忽略诊断或 `cast` 掩盖可空值/类型错误。
-2. 修改离散、边界或后处理后，还必须完整重算并检查实际输出，不能只看退出码。
-3. 修改 TeX 后必须重编译，检查 Overfull、Underfull、未解析引用及页面布局。
-4. 报告数值只能来自 `outputs/report_values.tex`；重算后同步重建报告。
-5. 修改 `plotting.py` 或 `figure_style.py` 后，运行图件复现脚本同步 `../report/figures/`，不得让报告继续引用旧图或临时输出路径。
+1. 修改 Python 后必须运行 Ruff、Pyright 和 pytest，不能用忽略诊断或 `cast` 掩盖可空值错误。
+2. 修改离散、边界或后处理后，必须完整重算并检查实际输出，不能只看退出码。
+3. 修改 TeX 后必须重编译，检查字体、Overfull、Underfull、未解析引用及页面布局。
+4. 报告数值只能来自已归档的 `report/report_values.tex`；它由数值程序生成，重算后通过图件复现脚本刷新。
+5. 修改 `plotting.py` 或 `figure_style.py` 后，运行图件复现脚本同步 `report/figures/`，不要让报告依赖 `code/outputs/figures/`。
 
 ## 数值约定
 
@@ -77,7 +87,7 @@ cd ../report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.te
 
 ## 提交与结果解释
 
-- 提交前运行上述相关检查，保持功能、格式化、文档各自为清晰的原子改动。
-- 不提交 `.venv/`、缓存、参考文件、生成结果或个人编辑器设置。
+- 提交前运行相关检查，功能、格式化、图件和文档保持清晰的原子改动。
+- 不提交 `references/`、`code/outputs/`、`report/main.pdf`、`.venv/`、缓存、临时文件或 LaTeX 辅助文件。
 - 离散能量守恒不证明网格无关或高阶精度。当前只有一套网格，不得宣称网格无关解。
 - 讨论精度时明确一阶迎风数值耗散、近壁半网格温差近似及固定二维流场的限制。

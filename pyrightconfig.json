@@ -1,9 +1,9 @@
 {
   "typeCheckingMode": "basic",
-  "include": ["src", "tests"],
+  "include": ["code/src", "code/tests"],
   "exclude": [".venv", "outputs"],
-  "extraPaths": ["src"],
-  "venvPath": ".",
+  "extraPaths": ["code/src"],
+  "venvPath": "code",
   "venv": ".venv",
   "pythonVersion": "3.12"
 }

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "PASS",
+  "backend": "python-matplotlib",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "comparisons": 1,
+    "exemptions": 0
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "python-matplotlib",
+    "figure": {
+      "width_pt": 464.88188976377955,
+      "height_pt": 155.90551181102364
+    },
+    "panels": [
+      {
+        "id": "vertical",
+        "bbox_pt": [
+          36.85039370078741,
+          28.34645669291339,
+          235.27559055118112,
+          121.88976377952757
+        ]
+      },
+      {
+        "id": "horizontal",
+        "bbox_pt": [
+          255.1181102362205,
+          28.34645669291339,
+          453.54330708661416,
+          121.88976377952757
+        ]
+      }
+    ],
+    "row_groups": [
+      {
+        "id": "row-1",
+        "panels": [
+          "vertical",
+          "horizontal"
+        ]
+      }
+    ],
+    "column_groups": [],
+    "boundary_groups": [],
+    "exemptions": []
+  },
+  "findings": []
+}

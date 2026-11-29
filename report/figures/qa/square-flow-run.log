@@ -1,0 +1,9 @@
+square-flow: steady 2-D energy equation solver
+  input          : data/given_flow_distribution.npz
+  fluid unknowns : 8960
+  Q'_wall        : 3.17244 W/m (west 1.27724, east 0.305858, bottom 0.794662, top 0.794672)
+  h_bar          : 7.93109 W/(m^2 K), Nu_B = 3.05042
+  T range        : [300, 309.739] K, cell Pe max = 1.91573
+  energy residual: -9.66338e-12 W/m (relative -1.46953e-14)
+  matrix residual: 2.5924e-16 (dimensionless inf-norm)
+  outputs in     : outputs
