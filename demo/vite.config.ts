@@ -35,7 +35,7 @@ export default defineConfig({
     strictPort: false,
     // 构建产物不参与热更新，避免写 dist 时触发整页 reload
     watch: {
-      ignored: ["**/dist/**", "**/dist-single/**", "**/.generated/**"],
+      ignored: ["**/dist/**", "**/dist-multi/**", "**/.generated/**"],
     },
   },
   preview: {
@@ -44,7 +44,7 @@ export default defineConfig({
     strictPort: false,
   },
   build: {
-    outDir: embed ? "dist-single" : "dist",
+    outDir: embed ? "dist" : "dist-multi",
     emptyOutDir: true,
     // 单文件构建把字体以外的资源全部内联；普通构建保持默认。
     assetsInlineLimit: embed ? 100_000_000 : 4096,

@@ -17,22 +17,22 @@ uv run --project code python demo/scripts/export_data.py
 ```bash
 npm install
 npm run dev      # 开发服务器，http://127.0.0.1:5273/
-npm run build    # 类型检查 + 静态构建，产物在 demo/dist
+npm run build    # 类型检查 + 单文件构建，产物 demo/dist/index.html
 npm run preview  # 预览构建结果，同一端口
 npm test         # Vitest
 ```
 
 Windows 的 Hyper-V/WSL 会保留 `5130–5229` 端口段，Vite 默认的 5173 正好落在其中，绑定会报 `EACCES`。因此 `vite.config.ts` 固定使用段外的 `5273` 与 IPv4 回环；端口被占用时 Vite 会自动换到下一个可用端口，以终端输出为准。
 
-构建产物必须通过 HTTP 访问。直接双击 `dist/index.html` 时，`fetch` 读取二进制数据会被 `file://` 的 CORS 策略拦住，页面会停在加载状态。
+默认构建就是单文件版，`dist/index.html` 可以直接双击打开；需要多文件版本（按文件缓存）时用 `npm run build:multi`，产物在 `dist-multi/`，须通过 HTTP 访问。
 
 ## 单文件版（无需服务器、无需安装）
 
 ```bash
-npm run build:single
+npm run build
 ```
 
-产物是 `demo/dist-single/index.html`，约 1.4 MB：JS、CSS 与全部场数据都已内嵌，双击就能在浏览器里打开，断网也能用。发给别人时只需要这一个文件。
+产物是 `demo/dist/index.html`，约 1.4 MB：JS、CSS 与全部场数据都已内嵌，双击就能在浏览器里打开，断网也能用。发给别人时只需要这一个文件。
 
 脚本以 IIFE 形式内联在 `</body>` 前、不使用 ES module，避免部分浏览器在 `file://` 下以跨域为由拒绝执行模块脚本。
 
@@ -42,7 +42,7 @@ npm run build:single
 - **Cloudflare Pages**：控制台 → Workers & Pages → Create → Pages → Upload assets，拖入同一个文件夹。
 - **GitHub Pages**：本仓库是私有仓库，免费账户不能发布私有仓库的 Pages，除非升级或把仓库转为公开。
 
-单文件版与开发版使用同一份数据；重新计算后要再次执行 `npm run build:single`。
+单文件版与开发版使用同一份数据；重新计算后要再次执行 `npm run build`。多文件版本用 `npm run build:multi` 生成，适合需要长期缓存静态资源的托管。
 
 ## 数据
 

@@ -5,7 +5,7 @@
  * 这样做是为了兼容对 `file://` 下的 module 脚本有限制的浏览器：
  * IIFE 产物不依赖模块语义，经典脚本在 body 末尾执行时 DOM 已就绪。
  *
- * 产物：`dist-single/index.html`，可直接双击打开，也可整份上传到任意静态托管。
+ * 产物：`dist/index.html`，可直接双击打开，也可整份上传到任意静态托管。
  */
 
 import { execFileSync } from "node:child_process";
@@ -23,7 +23,7 @@ execFileSync(
 const { build } = await import("vite");
 await build();
 
-const htmlPath = fileURLToPath(new URL("../dist-single/index.html", import.meta.url));
+const htmlPath = fileURLToPath(new URL("../dist/index.html", import.meta.url));
 let html = readFileSync(htmlPath, "utf8");
 
 const moduleScript = /<script type="module" crossorigin>([\s\S]*?)<\/script>/;
