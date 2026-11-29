@@ -22,22 +22,20 @@ code/outputs/
 # Locally compiled PDF; report sources and figure PDFs remain tracked
 report/main.pdf
 
-# LaTeX transient files (QA logs under report/figures/qa are kept)
-report/*.aux
-report/*.fdb_latexmk
-report/*.fls
-report/*.log
-report/*.out
-report/*.toc
-report/*.xdv
-report/*.synctex.gz
-report/*.bbl
-report/*.blg
-report/build/
-report/sections/*.aux
-report/sections/*.log
+# LaTeX transient files, ignored at any depth
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+# Keep intentional QA logs as review evidence
+!report/figures/qa/*.log
 *.bak*
-indent.log
 .mineru-service.lock
 
 # Shared VS Code settings are tracked despite the user's global ignore rule
