@@ -1,0 +1,7 @@
+# Normalize all text files to LF so Windows/Unix collaborators do not drift.
+* text=auto eol=lf
+
+# Binary artifacts: never line-ending-normalize or diff these.
+*.npz binary
+*.png binary
+*.pdf binary

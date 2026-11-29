@@ -1,0 +1,13 @@
+# latexindent settings for report/main.tex.
+# Goal: stable 2-space indentation only — no line joining/splitting,
+# no sentence-per-line, no text wrapping; semantics and layout preserved.
+
+defaultIndent: "  "
+
+# Keep at most one backup file (main.bak) next to the formatted file.
+onlyOneBackUp: 1
+
+# Blank lines stay exactly as authored: preserved, never merged or removed.
+modifyLineBreaks:
+  preserveBlankLines: 1
+  condenseMultipleBlankLinesInto: 0

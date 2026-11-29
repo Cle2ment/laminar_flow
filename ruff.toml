@@ -1,0 +1,14 @@
+# Unified formatter and linter settings used by the LSP and CI-style runs.
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[lint]
+# Focused rule set: syntax errors, real defects and import sorting.
+# Keep this narrow; do not add stylistic lint rules ad hoc.
+select = ["E4", "E7", "E9", "F", "I"]
