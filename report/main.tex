@@ -42,7 +42,7 @@
 \usepackage{tocloft}
 \usepackage{fancyhdr}
 \usepackage{caption}
-\usepackage[backref=page]{hyperref}
+\usepackage{hyperref}
 \AtBeginDocument{%
 	\let\reportcite\cite
 	\renewcommand{\cite}[1]{\textsuperscript{\reportcite{#1}}}%
@@ -164,7 +164,25 @@
 \subsection{本文工作与章节安排}
 本文只在流体单元上建立稳态能量方程。工作内容包括输入数据核查、有限体积离散与稀疏求解、温度及壁面热流后处理，以及矩阵残差和全域能量闭合检查；流场求解、固体导热和共轭传热不在范围内。
 
-第2章定义几何、物性和边界条件，第3章说明离散系数、Python 实现及实现验证的证据范围。第4章分析流场输入、温度分布和局部壁面热流，第5章计算整体换热参数并审计能量收支与数值耗散，第6章归纳发现、适用边界和后续工作。
+第2章定义几何、物性和边界条件，第3章说明离散系数、Python 实现及实现验证的证据范围。第4章分析流场输入、温度分布和局部壁面热流，第5章计算整体换热参数并审计能量收支与数值耗散，第6章归纳发现、适用边界和后续工作。表~\ref{tab:task-map} 汇总任务书五项编程任务在本报告中的对应位置。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{课程编程任务与报告内容的对应关系}
+  \label{tab:task-map}
+  \small
+  \begin{tabular}{@{}p{12mm}p{52mm}p{86mm}@{}}
+    \toprule
+    任务 & 任务要求                  & 报告中的对应内容                                                                  \\
+    \midrule
+    1  & 流固掩码与给定速度场检查          & 第4.1节；图~\ref{fig:mask}、图~\ref{fig:velocity}                               \\
+    2  & 能量方程有限体积离散、边界和稀疏求解    & 第3.2--3.4节；式~\eqref{eq:neighbor-coefficients}--\eqref{eq:matrix-residual} \\
+    3  & 温度场及不少于三个下游截面         & 第4.2--4.3节；图~\ref{fig:temperature}、图~\ref{fig:profiles}                   \\
+    4  & 四壁热流、总传热量、平均换热系数和 Nu  & 第5.1节；表~\ref{tab:wall-heat}                                               \\
+    5  & 温度区间、全域能量守恒、数值耗散与网格讨论 & 第3.5、5.2--5.3节；表~\ref{tab:energy-balance}、图~\ref{fig:peclet}              \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \section{数学模型与边界条件}
 \subsection{计算几何与给定流场}
@@ -494,7 +512,6 @@
 
 \phantomsection
 \addcontentsline{toc}{section}{参考文献}
-\def\backref#1{（引用页~#1）}
 \begin{thebibliography}{99}
   \sloppy
   \bibitem{yang2006heat} 杨世铭, 陶文铨. 传热学[M]. 第4版. 北京: 高等教育出版社, 2006.
