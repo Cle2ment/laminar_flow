@@ -66,4 +66,4 @@ demo/public/data/
 
 # Standalone single-file build inputs and output
 demo/.generated/
-demo/dist-multi/
+demo/dist-single/

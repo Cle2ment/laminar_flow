@@ -23,7 +23,7 @@ execFileSync(
 const { build } = await import("vite");
 await build();
 
-const htmlPath = fileURLToPath(new URL("../dist/index.html", import.meta.url));
+const htmlPath = fileURLToPath(new URL("../dist-single/index.html", import.meta.url));
 let html = readFileSync(htmlPath, "utf8");
 
 const moduleScript = /<script type="module" crossorigin>([\s\S]*?)<\/script>/;

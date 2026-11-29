@@ -16,33 +16,39 @@ uv run --project code python demo/scripts/export_data.py
 
 ```bash
 npm install
-npm run dev      # 开发服务器，http://127.0.0.1:5273/
-npm run build    # 类型检查 + 单文件构建，产物 demo/dist/index.html
-npm run preview  # 预览构建结果，同一端口
-npm test         # Vitest
+npm run dev           # 开发服务器，http://127.0.0.1:5273/
+npm run build         # 多文件构建 + sourcemap，产物 demo/dist/
+npm run preview       # 通过 HTTP 预览 demo/dist
+npm run build:single  # 单文件构建，产物 demo/dist-single/index.html
+npm test              # Vitest
 ```
 
 Windows 的 Hyper-V/WSL 会保留 `5130–5229` 端口段，Vite 默认的 5173 正好落在其中，绑定会报 `EACCES`。因此 `vite.config.ts` 固定使用段外的 `5273` 与 IPv4 回环；端口被占用时 Vite 会自动换到下一个可用端口，以终端输出为准。
 
-默认构建就是单文件版，`dist/index.html` 可以直接双击打开；需要多文件版本（按文件缓存）时用 `npm run build:multi`，产物在 `dist-multi/`，须通过 HTTP 访问。
+## 两种构建产物
 
-## 单文件版（无需服务器、无需安装）
+| 命令 | 产物 | 说明 |
+| --- | --- | --- |
+| `npm run build` | `demo/dist/` | `index.html` + `assets/`（JS、CSS、`.js.map`）+ `data/`。外部依赖、带 sourcemap，DevTools 能直接定位到 `.tsx` 源码。必须通过 HTTP 访问，`npm run preview` 即是。 |
+| `npm run build:single` | `demo/dist-single/index.html` | 约 1.4 MB，JS、CSS 与场数据全部内嵌，双击即可打开，断网可用。 |
+
+常规构建的 `dist/index.html` 不能双击打开：`file://` 的 origin 是 `null`，浏览器会以 CORS 为由拦掉外链的 JS 与 CSS，页面只剩白屏。
+
+## 单文件版
 
 ```bash
-npm run build
+npm run build:single
 ```
 
-产物是 `demo/dist/index.html`，约 1.4 MB：JS、CSS 与全部场数据都已内嵌，双击就能在浏览器里打开，断网也能用。发给别人时只需要这一个文件。
+产物 `demo/dist-single/index.html` 可以直接发给别人，或上传到任意静态托管：
 
-脚本以 IIFE 形式内联在 `</body>` 前、不使用 ES module，避免部分浏览器在 `file://` 下以跨域为由拒绝执行模块脚本。
-
-要一个固定网址，把这个文件放进空文件夹并改名为 `index.html`，然后：
-
-- **Netlify Drop**：打开 <https://app.netlify.com/drop>，把文件夹拖进去，几秒后得到 `https://xxx.netlify.app`；注册后可改名与保留。
+- **Netlify Drop**：打开 <https://app.netlify.com/drop>，把该文件放进一个空文件夹后拖入，得到 `https://xxx.netlify.app`。
 - **Cloudflare Pages**：控制台 → Workers & Pages → Create → Pages → Upload assets，拖入同一个文件夹。
-- **GitHub Pages**：本仓库是私有仓库，免费账户不能发布私有仓库的 Pages，除非升级或把仓库转为公开。
+- **GitHub Pages**：本仓库是私有仓库，免费账户不能发布私有仓库的 Pages。
 
-单文件版与开发版使用同一份数据；重新计算后要再次执行 `npm run build`。多文件版本用 `npm run build:multi` 生成，适合需要长期缓存静态资源的托管。
+脚本以 IIFE 形式内联在 `</body>` 前、不使用 ES module，避免部分浏览器在 `file://` 下拒绝执行模块脚本。
+
+重新计算数据后，两种产物都要重新构建。
 
 ## 数据
 

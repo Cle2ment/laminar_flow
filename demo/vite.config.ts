@@ -35,7 +35,7 @@ export default defineConfig({
     strictPort: false,
     // 构建产物不参与热更新，避免写 dist 时触发整页 reload
     watch: {
-      ignored: ["**/dist/**", "**/dist-multi/**", "**/.generated/**"],
+      ignored: ["**/dist/**", "**/dist-single/**", "**/.generated/**"],
     },
   },
   preview: {
@@ -44,10 +44,12 @@ export default defineConfig({
     strictPort: false,
   },
   build: {
-    outDir: embed ? "dist" : "dist-multi",
+    outDir: embed ? "dist-single" : "dist",
     emptyOutDir: true,
-    // 单文件构建把字体以外的资源全部内联；普通构建保持默认。
+    // 单文件构建把字体以外的资源全部内联；常规构建保留外部资源与 sourcemap，
+    // 便于在浏览器 DevTools 里定位到原始 TypeScript。
     assetsInlineLimit: embed ? 100_000_000 : 4096,
+    sourcemap: !embed,
     // 单文件版输出 IIFE，而不是 ES module：部分浏览器在 file:// 下
     // 会以 CORS 为由拒绝执行 module 脚本，换成经典脚本后双击必然可运行。
     rollupOptions: embed
