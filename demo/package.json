@@ -4,9 +4,6 @@
   "private": true,
   "type": "module",
   "description": "给定流场下方形障碍物绕流的稳态对流传热 — Three.js 演示前端",
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
