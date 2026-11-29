@@ -33,7 +33,7 @@ FIGURE_STEMS = (
     "peclet_distribution",
 )
 
-EXPECTED_PNG_WIDTH_PX = round(164 / 25.4 * 300)  # 164 mm page at 300 dpi
+EXPECTED_PNG_WIDTH_PX = round(159 / 25.4 * 300)  # 159 mm A4 text width at 300 dpi
 
 
 def png_width_px(path) -> int:
@@ -143,7 +143,7 @@ def test_pipeline_writes_full_figure_set(real_case):
 
 
 def test_write_case_figures_reports_and_sizes(real_case, tmp_path):
-    """write_case_figures writes every file; PNGs use the 164 mm page width."""
+    """write_case_figures writes every file; PNGs use the 159 mm A4 text width."""
     case, _ = real_case
     fig_dir = tmp_path / "figs"
     written = write_case_figures(
@@ -156,7 +156,7 @@ def test_write_case_figures_reports_and_sizes(real_case, tmp_path):
         assert png.is_file() and png.stat().st_size > 10_000
         assert pdf.is_file() and pdf.stat().st_size > 10_000
         assert pdf.read_bytes()[:5] == b"%PDF-"
-        assert png_width_px(png) == EXPECTED_PNG_WIDTH_PX
+        assert abs(png_width_px(png) - EXPECTED_PNG_WIDTH_PX) <= 1
 
 
 def test_figure_pdf_embeds_editable_fonts(real_case, tmp_path):

@@ -1,7 +1,7 @@
 {
   "backend": "python (matplotlib 3.11, Agg); no R, no AI-generated imagery",
-  "natural_width_mm": 164.0,
-  "natural_width_note": "report text width = 215.9 - 27 (left) - 24 (right) mm",
+  "natural_width_mm": 159.0,
+  "natural_width_note": "report text width = 210 - 27 (left) - 24 (right) mm",
   "fonts": "Arial / Helvetica / DejaVu Sans; body & axis labels 9 pt, tick & legend 8.5 pt, panel letters 10 pt, explicit annotations 8.5-9 pt; pdf.fonttype=42 (editable text); PDF glyph floor 5 pt verified",
   "palette": "Paul Tol bright categorical + cividis sequential fields (colour-vision-deficiency safe, low saturation)",
   "coordinate_units": "mm on all spatial axes",
@@ -28,7 +28,7 @@
       ],
       "archetype": "quantitative grid",
       "size_mm": {
-        "width": 164.0,
+        "width": 159.0,
         "height": 54.0
       },
       "png_dpi": 300,
@@ -56,7 +56,7 @@
       ],
       "archetype": "quantitative grid",
       "size_mm": {
-        "width": 164.0,
+        "width": 159.0,
         "height": 50.0
       },
       "png_dpi": 300,
@@ -88,7 +88,7 @@
       ],
       "archetype": "quantitative grid",
       "size_mm": {
-        "width": 164.0,
+        "width": 159.0,
         "height": 37.0
       },
       "png_dpi": 300,
@@ -116,7 +116,7 @@
       ],
       "archetype": "quantitative grid",
       "size_mm": {
-        "width": 164.0,
+        "width": 159.0,
         "height": 106.0
       },
       "png_dpi": 300,
@@ -148,7 +148,7 @@
       ],
       "archetype": "quantitative grid",
       "size_mm": {
-        "width": 164.0,
+        "width": 159.0,
         "height": 55.0
       },
       "png_dpi": 300,
@@ -176,7 +176,7 @@
       ],
       "archetype": "schematic-led composite",
       "size_mm": {
-        "width": 164.0,
+        "width": 159.0,
         "height": 60.0
       },
       "png_dpi": 300,
@@ -208,7 +208,7 @@
       ],
       "archetype": "quantitative grid",
       "size_mm": {
-        "width": 164.0,
+        "width": 159.0,
         "height": 48.0
       },
       "png_dpi": 300,
@@ -226,7 +226,7 @@
   "warn_notes": {
     "validate_figure.py EXPORT-RASTER (PNG without TIFF)": "Report requires 300 dpi PNG previews and vector PDFs; TIFF submission rasters are not part of this deliverable.",
     "validate_figure.py RASTER-DPI (300 < 600 default)": "300 dpi is the explicitly requested preview resolution in the task contract.",
-    "validate_figure.py FINAL-WIDTH (164 mm not 89/183)": "164 mm is the report text width (215.9 - 27 - 24 mm); figures are drawn at natural size for \\includegraphics without rescaling.",
+    "validate_figure.py FINAL-WIDTH (159 mm A4 not 89/183)": "159 mm A4 is the report text width (210 - 27 - 24 mm); figures are drawn at natural size for \\includegraphics without rescaling.",
     "alignment verdicts NOT APPLICABLE (5 figures)": "Single plot-area figures (flow_mask, geometry, temperature_profiles, velocity_magnitude) or figures whose only second axes is the excluded colorbar; verdicts recorded per figure in qa/*.alignment.json.",
     "flow_mask / velocity_magnitude solid-region rendering": "Solid cells carry no unknowns; they are drawn as the grey mask patch (set via colormap bad colour), never as data.",
     "readability pass (observer feedback)": "Font sizes raised once: body/axis 9 pt, ticks/legends 8.5 pt, panel letters 10 pt, annotations/geometry 8.5-9 pt; no label was shrunk or hidden to pass QA. wall_heat_flux legends use one entry per row to keep the 8.5 pt labels inside the 70 mm panels; top wall keeps dashed + square."

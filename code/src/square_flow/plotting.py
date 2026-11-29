@@ -1,6 +1,6 @@
 """Report figures for the case study (English labels, Agg backend, Python only).
 
-Every figure is drawn on a 164 mm wide page (the report text width) and
+Every figure is drawn on a 159 mm wide A4 text block and
 exported as a 300 dpi PNG preview plus a vector PDF twin with editable
 text (see :mod:`square_flow.figure_style`).  Coordinates are shown in
 millimetres to keep axis numbers short, and spatial axes always preserve
@@ -210,7 +210,7 @@ def plot_flow_mask(field: FlowField, path: Path) -> None:
     fs.apply_style()
     height = 54.0
     fig = plt.figure(figsize=fs.mm_size(fs.FIG_WIDTH_MM, height))
-    ax = fs.add_axes_mm(fig, height, left=13, bottom=10, width=146, height=36)
+    ax = fs.add_axes_mm(fig, height, left=13, bottom=10, width=142, height=36)
     cmap = ListedColormap([fs.SOLID_FILL, fs.FLUID_FILL])
     _pcolormesh(
         ax,
@@ -323,6 +323,8 @@ def plot_velocity_magnitude(field: FlowField, path: Path) -> None:
         ticks=list(np.arange(0.0, speed_max, 0.02)),
         label="|U| [m/s]",
     )
+    cax.set_ylabel("")
+    cax.set_title("|U| [m/s]", fontsize=8.5, pad=2)
 
     fs.save_figure(fig, path, alignment_options={"exclude_axes": [cax]})
     plt.close(fig)
@@ -341,7 +343,7 @@ def plot_temperature_field(
     """
     fs.apply_style()
     height = 37.0
-    plot_h = 20.0  # 4*plot_h + gutters + colorbar fits the 164 mm page
+    plot_h = 20.0  # 4*plot_h + gutters + colorbar fits the 159 mm page
     fig = plt.figure(figsize=fs.mm_size(fs.FIG_WIDTH_MM, height))
     ax_a = fs.add_axes_mm(fig, height, left=13.0, bottom=10, width=80.0, height=plot_h)
     ax_b = fs.add_axes_mm(fig, height, left=100.0, bottom=10, width=45.0, height=plot_h)
@@ -413,13 +415,15 @@ def plot_temperature_field(
         height,
         cmap=cmap,
         norm=norm,
-        left=149.0,
+        left=146.0,
         bottom=10,
         width=3.2,
         height=plot_h,
         ticks=list(np.arange(field.T_in, field.T_wall + 0.1, 2.0)),
         label="T [K]",
     )
+    cax.set_ylabel("")
+    cax.set_title("T [K]", fontsize=8.5, pad=2)
 
     fs.save_figure(
         fig,
@@ -442,7 +446,7 @@ def plot_temperature_profiles(
     fs.apply_style()
     height = 106.0
     fig = plt.figure(figsize=fs.mm_size(fs.FIG_WIDTH_MM, height))
-    ax = fs.add_axes_mm(fig, height, left=13.5, bottom=19, width=146.5, height=81)
+    ax = fs.add_axes_mm(fig, height, left=13.5, bottom=19, width=142, height=81)
 
     sections = profile_sections(field, temperature)
     for (x_query, series), (color, marker) in zip(
@@ -533,7 +537,7 @@ def plot_wall_heat_flux(field: FlowField, records: list[dict], path: Path) -> No
     )
     vertical.set_gid("vertical")
 
-    horizontal = fs.add_axes_mm(fig, height, left=90, bottom=10, width=70, height=33)
+    horizontal = fs.add_axes_mm(fig, height, left=89, bottom=10, width=66.5, height=33)
     for side in ("bottom", "top"):
         data = series[side]
         horizontal.plot(
@@ -579,7 +583,7 @@ def plot_geometry(field: FlowField, path: Path) -> None:
     fs.apply_style()
     height = 60.0
     fig = plt.figure(figsize=fs.mm_size(fs.FIG_WIDTH_MM, height))
-    ax = fs.add_axes_mm(fig, height, left=2, bottom=3, width=160, height=54)
+    ax = fs.add_axes_mm(fig, height, left=2, bottom=3, width=153, height=54)
     ax.set_axis_off()
     ax.set_aspect("equal")
 
@@ -792,7 +796,7 @@ def plot_peclet_distribution(field: FlowField, path: Path) -> None:
     fig = plt.figure(figsize=fs.mm_size(fs.FIG_WIDTH_MM, height))
     panels: list[tuple[Axes, str, str, float]] = []
     for index, (key, color, left, width) in enumerate(
-        (("x", fs.BLUE, 13.0, 70.0), ("y", fs.RED, 95.0, 64.0))
+        (("x", fs.BLUE, 13.0, 70.0), ("y", fs.RED, 95.0, 60.0))
     ):
         ax = fs.add_axes_mm(fig, height, left=left, bottom=10, width=width, height=32)
         counts, _ = np.histogram(pe[key], bins=edges)

@@ -8,39 +8,39 @@
     "code/pipeline.py"
   ],
   "plotting_code_sha256": {
-    "plotting.py": "43d8fe6703f8ca49948dafacb1fdf9b2c48b60a57ca92073f02af71885b94bf1",
-    "figure_style.py": "d90b49be32841e5f11622b2efbc09bf7323b7bbe9ae896e34c861992dfa4cacc",
+    "plotting.py": "10ebde5d588a87c6d670c137c15bf9d8b00f0b8aa29ec3b839b4a3590c685e4d",
+    "figure_style.py": "676c3b9407864241308a4dbe473fc2a54ab9e543d32048b8cba1b6e8be8a6efa",
     "pipeline.py": "1482ee87d79da5fd67650f9c0ca91d3fe438325f7e1cc3438625ae8a1fb873bc"
   },
   "report_values_sha256": "b3d8b6dba057fd4b797159c46ff74e87adf0aea61053a0c2046611c88f781b89",
   "figures": {
     "geometry": {
-      "pdf": "5c7dec433d1cf626fca4c2fc40611631b14b6a53b5a5ce21861b6395a9eeceb0",
-      "png": "7d8d6723633a27c587d90f1808fa093675cedc10a1d7a5e57cdb3448b69d91b5"
+      "pdf": "26585e2dde202da3d4b37c3f98cade13f5f2ca1a09d8eac935c3ecb2d4ca0a32",
+      "png": "0a76b5311a5da2b7b7c93384f0673efbf3eca5a870986ea8deebba67387a5793"
     },
     "flow_mask": {
-      "pdf": "9054c93427264f87ceb57f471d58e2b9ee7b2f4329d224e368fe74977cdf81fe",
-      "png": "68f35b7b2736d2f94633cca07fd01b48f91a9e4db33ce000619342f6670e8413"
+      "pdf": "9cd4acc6c5feef63479faf6c50a9798a4063a91999dfa65842306126447cd615",
+      "png": "624f938afe0c24484a00ae24501ca96ff41ec411cac553f495decf7cd687f4c6"
     },
     "velocity_magnitude": {
-      "pdf": "ecdee111b7d0822d48637b3e58549a9abff3de710b70dbc2ad3eed77ba73bdb7",
-      "png": "817881b0d4c241965ec6082bedd4dbc5686cfd833dafba5990bbf91627bb8e5b"
+      "pdf": "50d1b9287e4b64063f341f0447409970967136d48922d03355e1801ed895d578",
+      "png": "69ed2971bdf30edd937ae7d4f80a5a0c62527db4ad1a76922dfafe28b17fd732"
     },
     "temperature_field": {
-      "pdf": "2ea5af06e2a14c14c5abd8282577b2c93cee5f202773aa169ec4006d40bf705a",
-      "png": "6123c608cd02afb8431aca1635de6843d3f00ad5517fe19813c5738a4f24d382"
+      "pdf": "0448b6bc47e658a1c8ddad26993f5fd771d87acf12cdfd3e570252a991a078b2",
+      "png": "ec170f45743da9673d2cb2d5f2aef0aefc79b7d404a6b81161954a1a9e9b0399"
     },
     "temperature_profiles": {
-      "pdf": "b290cbec51c53f3bae85a0c776b8df1654244ee22cc32f92ff26301b63b830e5",
-      "png": "ef0bf4e316d09570c7171143dded587ab1129494997381e854fe43847f3f54ad"
+      "pdf": "c8df3c5be9720c95c4d483bada95061430b7e2e9c61ead0d774e178416dbd52b",
+      "png": "b959014f929befe705d2ac82631801b1efe07dc7a9504c44182102de1de4b914"
     },
     "wall_heat_flux": {
-      "pdf": "97358616264df30f6f5e7e8c1323e6d2e291bd5cd3b510031a8be34d37ec1a97",
-      "png": "e1a3804291388e893976c9e1f7a4fd79efdc222cd2901f7776de30b7fc40ecc8"
+      "pdf": "aca4d7564bd0ffe089402b74dd76ea0180eea7fed24ddbeb7ae3a77a28817d19",
+      "png": "916166269686b8e980f0d43d5c3662d531a3c74828e1d23b9d67369b469160df"
     },
     "peclet_distribution": {
-      "pdf": "415bc3711ba0bdb13082a210cd46fa1b18b3b672fd58b1795f569b873be693d6",
-      "png": "6088d76fc484ba99a35a5b68d6b31e4dbcc68148401a5c0d62d1455ccb1271c3"
+      "pdf": "fda5a82f392ec741d3c758f7685ea2ea146d1f5e536da2533746dd4769b82565",
+      "png": "90deef213301e5e139208b2b6c8acd57e58406133cc6814c941a4d7531b2580f"
     }
   },
   "numerical_results": {

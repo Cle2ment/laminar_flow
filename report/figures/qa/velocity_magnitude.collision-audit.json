@@ -1,5 +1,5 @@
 {
-  "pdf": "velocity_magnitude.pdf",
+  "pdf": "report\\figures\\velocity_magnitude.pdf",
   "auditable": true,
   "verdict": "PASS",
   "page_count": 1,

@@ -1,5 +1,5 @@
 {
-  "pdf": "flow_mask.pdf",
+  "pdf": "report\\figures\\flow_mask.pdf",
   "auditable": true,
   "minimum_required_pt": 5.0,
   "minimum_found_pt": 8.5,

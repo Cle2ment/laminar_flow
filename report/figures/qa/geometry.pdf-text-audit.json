@@ -1,5 +1,5 @@
 {
-  "pdf": "geometry.pdf",
+  "pdf": "report\\figures\\geometry.pdf",
   "auditable": true,
   "minimum_required_pt": 5.0,
   "minimum_found_pt": 8.5,

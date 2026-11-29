@@ -51,3 +51,5 @@ report/figures/qa/*.collision-audit.pdf
 .idea/
 .DS_Store
 Thumbs.db
+
+*.brf

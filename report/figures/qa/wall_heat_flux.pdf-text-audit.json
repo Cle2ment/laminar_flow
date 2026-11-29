@@ -1,5 +1,5 @@
 {
-  "pdf": "wall_heat_flux.pdf",
+  "pdf": "report\\figures\\wall_heat_flux.pdf",
   "auditable": true,
   "minimum_required_pt": 5.0,
   "minimum_found_pt": 8.5,

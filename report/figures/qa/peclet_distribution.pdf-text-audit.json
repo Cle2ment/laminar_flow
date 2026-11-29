@@ -1,5 +1,5 @@
 {
-  "pdf": "peclet_distribution.pdf",
+  "pdf": "report\\figures\\peclet_distribution.pdf",
   "auditable": true,
   "minimum_required_pt": 5.0,
   "minimum_found_pt": 5.95,

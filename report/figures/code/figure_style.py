@@ -1,7 +1,7 @@
 """Shared publication style for the report figures.
 
 Layout contract: natural figure width equals the report text width
-(164 mm); PNG previews are rasterised at 300 dpi and each figure also
+(159 mm A4 text width); PNG previews are rasterised at 300 dpi and each figure also
 exports a vector PDF twin with editable TrueType text
 (``pdf.fonttype = 42``).  All in-figure text is English, Arial (with a
 DejaVu Sans fallback) at 8.5-10 pt so every rendered glyph stays above
@@ -26,7 +26,7 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
 MM_PER_INCH = 25.4
-FIG_WIDTH_MM = 164.0  # report text width: 215.9 - 27 - 24 mm
+FIG_WIDTH_MM = 159.0  # A4 text width: 210 - 27 - 24 mm
 PNG_DPI = 300
 
 # Paul Tol "bright" categorical palette: colour-vision-deficiency safe,
