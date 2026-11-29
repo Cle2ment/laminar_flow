@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.8", "pyright>=1.1.414"]
+dev = ["pytest>=8", "ruff>=0.8", "ty>=0.0.113"]
 
 [project.scripts]
 square-flow = "square_flow.cli:main"

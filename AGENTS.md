@@ -30,7 +30,7 @@ code .
 ## 格式化与静态检查
 
 全局规则：`.editorconfig`、`.gitattributes`、`latexindent.yaml`。
-Python 规则：`ruff.toml`、`pyrightconfig.json`。
+Python 规则：`ruff.toml`、`ty.toml`。
 
 ```bash
 cd code
@@ -40,7 +40,7 @@ uv run --extra dev ruff format src tests
 uv run --extra dev ruff check --fix src tests
 uv run --extra dev ruff format --check src tests
 uv run --extra dev ruff check src tests
-uv run --extra dev pyright
+uv run --project .. --extra dev ty check code/src code/tests
 
 # TeX
 cd ../report
@@ -69,7 +69,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 无 uv 时，在 `code/` 执行 `python -m pip install -e ".[dev]"`，再使用 `ruff`、`pytest` 和 `square-flow`。
 
-1. 修改 Python 后必须运行 Ruff、Pyright 和 pytest，不能用忽略诊断或 `cast` 掩盖可空值错误。
+1. 修改 Python 后必须运行 Ruff、ty 和 pytest，不能用忽略诊断或 `cast` 掩盖可空值错误。
 2. 修改离散、边界或后处理后，必须完整重算并检查实际输出，不能只看退出码。
 3. 修改 TeX 后必须重编译，检查字体、Overfull、Underfull、未解析引用及页面布局。
 4. 报告数值只能来自已归档的 `report/report_values.tex`；它由数值程序生成，重算后通过图件复现脚本刷新。

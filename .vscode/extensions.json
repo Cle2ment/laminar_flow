@@ -3,7 +3,7 @@
     "charliermarsh.ruff",
     "editorconfig.editorconfig",
     "james-yu.latex-workshop",
-    "ms-python.python",
-    "ms-python.vscode-pylance"
+    "astral-sh.ty",
+    "ms-python.python"
   ]
 }

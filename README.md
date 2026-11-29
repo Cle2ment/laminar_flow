@@ -19,7 +19,7 @@
 │   └── figures/                          # 正式图件、绘图源码快照与复现脚本
 ├── .vscode/                              # 共享 VS Code 配置
 ├── ruff.toml                              # Python 格式与 lint
-├── pyrightconfig.json                     # 跨 code/report 的类型检查
+├── ty.toml                               # ty 类型检查配置
 ├── latexindent.yaml                      # TeX 格式规则
 ├── .editorconfig
 ├── .gitattributes
@@ -56,7 +56,7 @@ pytest
 在仓库根目录执行 `code .`，使用根级 `.vscode/settings.json`。配置包含：
 
 - Python 解释器：`code/.venv`
-- Pylance 导入路径：`code/src`
+- ty 语言服务与类型检查（`code/src`、`code/tests`）
 - pytest 工作目录：`code/`
 - Ruff 保存时格式化
 - LaTeX Workshop 的 XeLaTeX recipe、latexindent 和成功构建后自动清理
@@ -71,7 +71,7 @@ Python 使用 Ruff，TeX 使用 latexindent：
 cd code
 uv run --extra dev ruff format src tests
 uv run --extra dev ruff check src tests
-uv run --extra dev pyright
+uv run --project .. --extra dev ty check code/src code/tests
 
 cd ../report
 latexindent -s -wd -l=../latexindent.yaml main.tex
@@ -80,7 +80,7 @@ latexindent -s -wd -l=../latexindent.yaml main.tex
 全局缩进、换行和字符集规则见 `.editorconfig` 与 `.gitattributes`。规则文件：
 
 - `ruff.toml`
-- `pyrightconfig.json`
+- `ty.toml`
 - `latexindent.yaml`
 
 ## 报告与图件
