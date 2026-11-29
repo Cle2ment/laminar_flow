@@ -1,5 +1,5 @@
 /**
- * 流线覆盖层：`LineSegments` + 沿流线运动的 `Points`。
+ * 流线覆盖层：每条流线一个 `Line2`（屏幕空间恒定像素宽度）+ 沿流线运动的 `Points`。
  *
  * 几何来自 `computeStreamlines()`，是对给定**稳态**二维速度场的弧长积分。
  * 沿流线运动的点只是**稳态流线的展示动画**，用来指示流向；
@@ -10,13 +10,20 @@
  * 因此组件文件名保留 `Streamlines` 词干并加 `Layer` 后缀。组件导出名仍为 `Streamlines`。
  */
 
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { useDemoStore } from "../state/store";
+import { FadeGroup } from "./FadeGroup";
 import { ARC_STEP, computeStreamlines } from "./streamlines";
 
-const LINE_COLOR = "#F5F7FA";
+const LINE_COLOR = "#FFFFFF";
+/** 线宽，屏幕像素。 */
+const LINE_WIDTH = 1.6;
+const LINE_OPACITY = 0.6;
 const DOT_COLOR = "#FFFFFF";
 /** 动画点半径，m（`PointsMaterial.size` 取直径）。 */
 export const DOT_RADIUS = 0.00012;
@@ -76,6 +83,7 @@ export function Streamlines() {
   const data = useDemoStore((state) => state.data);
   const visible = useDemoStore((state) => state.layers.velocity);
   const dotsRef = useRef<THREE.Points | null>(null);
+  const size = useThree((state) => state.size);
 
   const built = useMemo(() => {
     if (data === null) {
@@ -87,20 +95,28 @@ export function Streamlines() {
       return null;
     }
 
-    const segmentPositions: number[] = [];
+    // 所有流线共用一个 LineMaterial：线宽、透明度一致，分辨率只需更新一次。
+    // toneMapped 关掉，白色流线不受 ACES 压暗，保持纯 #FFFFFF。
+    const lineMaterial = new LineMaterial({
+      color: LINE_COLOR,
+      linewidth: LINE_WIDTH,
+      transparent: true,
+      opacity: LINE_OPACITY,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    lineMaterial.worldUnits = false;
+
+    const lineGeometries: LineGeometry[] = [];
+    const lines: Line2[] = [];
     for (const path of paths) {
-      const points = path.length / 3;
-      for (let k = 1; k < points; k += 1) {
-        const a = pointAt(path, k - 1);
-        const b = pointAt(path, k);
-        segmentPositions.push(a[0], a[1], a[2], b[0], b[1], b[2]);
-      }
+      const geometry = new LineGeometry();
+      geometry.setPositions(path);
+      lineGeometries.push(geometry);
+      const line = new Line2(geometry, lineMaterial);
+      line.renderOrder = 2;
+      lines.push(line);
     }
-    const lineGeometry = new THREE.BufferGeometry();
-    lineGeometry.setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(segmentPositions, 3),
-    );
 
     // 按各流线点数把 DOT_COUNT 个动画点分摊到所有线上。
     const totalPoints = paths.reduce((sum, path) => sum + path.length / 3, 0);
@@ -126,15 +142,26 @@ export function Streamlines() {
     const dotGeometry = new THREE.BufferGeometry();
     dotGeometry.setAttribute("position", new THREE.BufferAttribute(dotPositions, 3));
 
-    return { paths, lineGeometry, dotGeometry, dotLine, dotT, dotPositions };
+    return { paths, lines, lineGeometries, lineMaterial, dotGeometry, dotLine, dotT, dotPositions };
   }, [data]);
+
+  // LineMaterial 的线宽按屏幕像素计算，必须跟随画布 CSS 尺寸更新分辨率。
+  useEffect(() => {
+    if (built === null || size.width <= 0 || size.height <= 0) {
+      return;
+    }
+    built.lineMaterial.resolution.set(size.width, size.height);
+  }, [built, size]);
 
   useEffect(() => {
     if (built === null) {
       return undefined;
     }
     return () => {
-      built.lineGeometry.dispose();
+      for (const geometry of built.lineGeometries) {
+        geometry.dispose();
+      }
+      built.lineMaterial.dispose();
       built.dotGeometry.dispose();
     };
   }, [built]);
@@ -167,16 +194,10 @@ export function Streamlines() {
   }
 
   return (
-    <group visible={visible}>
-      <lineSegments geometry={built.lineGeometry} renderOrder={2}>
-        <lineBasicMaterial
-          color={LINE_COLOR}
-          transparent
-          opacity={0.62}
-          depthWrite={false}
-          toneMapped={false}
-        />
-      </lineSegments>
+    <FadeGroup visible={visible}>
+      {built.lines.map((line, index) => (
+        <primitive key={index} object={line} />
+      ))}
       <points ref={dotsRef} geometry={built.dotGeometry} renderOrder={3}>
         <pointsMaterial
           color={DOT_COLOR}
@@ -188,6 +209,6 @@ export function Streamlines() {
           toneMapped={false}
         />
       </points>
-    </group>
+    </FadeGroup>
   );
 }

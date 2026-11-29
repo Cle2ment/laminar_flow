@@ -1,28 +1,32 @@
 /**
  * 下游截面覆盖层：在 `x = 40 / 60 / 90 mm` 处画 `y ∈ [0, H]`、`z ∈ [-D/2, D/2]` 的矩形框。
  *
- * 每帧由 drei `Html` 跟随标注截面位置；框内叠一块全透明平面接收点击，
- * 点击写入 `activeSection`，由面板（另一 lane）联动显示剖面曲线。
- * 选中截面线色加深，未选中为灰。
+ * 每个截面上叠一块半透明薄片表示“切面”，点击薄片写入 `activeSection`，
+ * 由面板（另一 lane）联动显示剖面曲线。选中只改边框颜色，不填充色块、
+ * 不加粗线宽（`lineBasicMaterial` 本身固定 1 px）。
+ *
+ * 这里的薄片只是取景提示，不含任何插值后的温度数据。
  */
 
 import { Html } from "@react-three/drei";
-import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useDemoStore } from "../state/store";
+import { FadeGroup } from "./FadeGroup";
 
 /** 三个下游截面的物理 x 坐标，m。 */
 export const SECTION_X = [0.04, 0.06, 0.09] as const;
 
-const FRAME_COLOR = "#6B7280";
+const FRAME_COLOR = "#7C8796";
 const ACTIVE_FRAME_COLOR = "#1F2937";
+const SLAB_COLOR = "#8FA0B5";
+/** 薄片不透明度，只作切面提示。 */
+const SLAB_OPACITY = 0.045;
 
 export function Sections() {
   const data = useDemoStore((state) => state.data);
   const visible = useDemoStore((state) => state.layers.sections);
   const activeSection = useDemoStore((state) => state.activeSection);
-  const setActiveSection = useDemoStore((state) => state.setActiveSection);
 
   const grid = data?.manifest.grid;
   const depth = data?.manifest.depth_m;
@@ -47,10 +51,37 @@ export function Sections() {
       ]);
     });
     // 旋转后铺满 y ∈ [-H/2, H/2]、z ∈ [-D/2, D/2]，法向沿 x。
-    const planeGeometry = new THREE.PlaneGeometry(depth, grid.H);
+    const slabGeometry = new THREE.PlaneGeometry(depth, grid.H);
+    const frameMaterials = SECTION_X.map(
+      () =>
+        new THREE.LineBasicMaterial({
+          color: FRAME_COLOR,
+          transparent: true,
+          depthWrite: false,
+          toneMapped: false,
+        }),
+    );
+    const slabMaterial = new THREE.MeshBasicMaterial({
+      color: SLAB_COLOR,
+      transparent: true,
+      opacity: SLAB_OPACITY,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      toneMapped: false,
+    });
 
-    return { lineGeometries, planeGeometry };
+    return { lineGeometries, slabGeometry, frameMaterials, slabMaterial };
   }, [grid, depth]);
+
+  // 选中状态只改边框颜色：透明度保持常量，避免与图层淡入淡出互相覆盖。
+  useEffect(() => {
+    if (built === null) {
+      return;
+    }
+    built.frameMaterials.forEach((material, index) => {
+      material.color.set(activeSection === index ? ACTIVE_FRAME_COLOR : FRAME_COLOR);
+    });
+  }, [built, activeSection]);
 
   useEffect(() => {
     if (built === null) {
@@ -60,74 +91,60 @@ export function Sections() {
       for (const geometry of built.lineGeometries) {
         geometry.dispose();
       }
-      built.planeGeometry.dispose();
+      built.slabGeometry.dispose();
+      for (const material of built.frameMaterials) {
+        material.dispose();
+      }
+      built.slabMaterial.dispose();
     };
   }, [built]);
 
-  // 图层关闭时整组不渲染：drei `Html` 标注不跟随 `visible`，必须整体卸载。
-  if (built === null || grid === undefined || !visible) {
+  if (built === null || grid === undefined) {
     return null;
   }
 
-  const handleSelect = (index: number) => (event: ThreeEvent<PointerEvent>) => {
-    event.stopPropagation();
-    setActiveSection(index);
-  };
 
   return (
-    <group>
+    <FadeGroup visible={visible}>
       {SECTION_X.map((x, index) => {
         const geometry = built.lineGeometries[index];
-        if (geometry === undefined) {
+        const frameMaterial = built.frameMaterials[index];
+        if (geometry === undefined || frameMaterial === undefined) {
           return null;
         }
         const active = activeSection === index;
         return (
           <group key={x} position={[x - grid.L / 2, 0, 0]}>
-            <lineSegments geometry={geometry} renderOrder={2}>
-              <lineBasicMaterial
-                color={active ? ACTIVE_FRAME_COLOR : FRAME_COLOR}
-                transparent
-                opacity={active ? 1 : 0.75}
-                depthWrite={false}
-                toneMapped={false}
-              />
-            </lineSegments>
+            <lineSegments geometry={geometry} material={frameMaterial} renderOrder={2} />
 
             <mesh
-              geometry={built.planeGeometry}
+              geometry={built.slabGeometry}
+              material={built.slabMaterial}
               rotation={[0, Math.PI / 2, 0]}
-              onPointerDown={handleSelect(index)}
-            >
-              <meshBasicMaterial
-                transparent
-                opacity={0}
-                depthWrite={false}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
+              renderOrder={2}
+              // 薄片只作视觉提示，不接收点击：它横跨整个 y–z 截面，
+              // 会挡住后面的温度切片取点。截面切换由右侧面板按钮完成。
+            />
 
             <Html
               position={[0, grid.H / 2 + 0.0016, 0]}
               center
+              zIndexRange={[1, 0]}
               style={{
                 pointerEvents: "none",
                 userSelect: "none",
-                whiteSpace: "nowrap",
-                fontSize: 10,
-                lineHeight: 1.2,
-                padding: "1px 4px",
-                borderRadius: 2,
-                border: "1px solid #D5DAE1",
-                background: "rgba(255, 255, 255, 0.85)",
-                color: active ? ACTIVE_FRAME_COLOR : FRAME_COLOR,
+                opacity: visible ? 1 : 0,
+                transition: "opacity 150ms linear",
               }}
             >
-              {`x = ${Math.round(x * 1000)} mm`}
+              <span
+                className="section-label"
+                data-active={active ? "true" : undefined}
+              >{`x = ${Math.round(x * 1000)} mm`}</span>
             </Html>
           </group>
         );
       })}
-    </group>
+    </FadeGroup>
   );
 }

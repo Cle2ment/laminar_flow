@@ -6,6 +6,9 @@
  *
  * 默认渲染温度场（300–310 K）；传入 `values` / `range` / `colormap`
  * 即可复用为速度场（speed.f32，范围来自 manifest.ranges.speed_m_per_s）。
+ *
+ * 切片四周另有一圈 0.4 mm 深灰细边（画在数据矩形之外，不覆盖任何单元），
+ * 只提示“数据到此为止”，不参与取点，也不改着色器与纹理。
  */
 
 import type { ThreeEvent } from "@react-three/fiber";
@@ -15,6 +18,10 @@ import { sampleCell } from "../data/sampler";
 import { useDemoStore } from "../state/store";
 import { createColormapTexture, createFieldTexture, hexToSRGB } from "./colormap";
 import { SLICE_FRAGMENT_SHADER, SLICE_VERTEX_SHADER } from "./shaders";
+
+/** 数据边框宽度，m；画在数据矩形之外，不侵占任何单元。 */
+export const BORDER_WIDTH = 0.0004;
+const BORDER_COLOR = "#8C95A3";
 
 export interface TemperatureSliceProps {
   /** 标量场，48×192，默认 `data.temperature`。 */
@@ -31,6 +38,7 @@ export interface TemperatureSliceProps {
 
 export function TemperatureSlice(props: TemperatureSliceProps) {
   const data = useDemoStore((state) => state.data);
+  const visible = useDemoStore((state) => state.layers.temperature);
   const setProbe = useDemoStore((state) => state.setProbe);
 
   const values = props.values ?? data?.temperature;
@@ -55,6 +63,8 @@ export function TemperatureSlice(props: TemperatureSliceProps) {
       vertexShader: SLICE_VERTEX_SHADER,
       fragmentShader: SLICE_FRAGMENT_SHADER,
       side: THREE.DoubleSide,
+      // 着色器自行把色标编码回 sRGB；显式关闭色调映射，保证 ACES 不介入像素值。
+      toneMapped: false,
       uniforms: {
         uField: { value: fieldTexture },
         uColormap: { value: colormapTexture },
@@ -77,7 +87,7 @@ export function TemperatureSlice(props: TemperatureSliceProps) {
     };
   }, [material]);
 
-  if (material === null || grid === undefined) {
+  if (material === null || grid === undefined || !visible) {
     return null;
   }
 
@@ -99,14 +109,55 @@ export function TemperatureSlice(props: TemperatureSliceProps) {
     setProbe({ x, y, T, solid: mask === 0 });
   };
 
+  const bars: { key: string; size: [number, number]; at: [number, number] }[] = [
+    {
+      key: "top",
+      size: [grid.L + 2 * BORDER_WIDTH, BORDER_WIDTH],
+      at: [0, grid.H / 2 + BORDER_WIDTH / 2],
+    },
+    {
+      key: "bottom",
+      size: [grid.L + 2 * BORDER_WIDTH, BORDER_WIDTH],
+      at: [0, -grid.H / 2 - BORDER_WIDTH / 2],
+    },
+    {
+      key: "left",
+      size: [BORDER_WIDTH, grid.H],
+      at: [-grid.L / 2 - BORDER_WIDTH / 2, 0],
+    },
+    {
+      key: "right",
+      size: [BORDER_WIDTH, grid.H],
+      at: [grid.L / 2 + BORDER_WIDTH / 2, 0],
+    },
+  ];
+
   return (
-    <mesh
-      position={[0, 0, 0]}
-      material={material.shaderMaterial}
-      renderOrder={1}
-      onPointerDown={props.probe === true ? handleProbe : undefined}
-    >
-      <planeGeometry args={[grid.L, grid.H]} />
-    </mesh>
+    <group>
+      <mesh
+        position={[0, 0, 0]}
+        material={material.shaderMaterial}
+        renderOrder={1}
+        castShadow={false}
+        receiveShadow={false}
+        onPointerDown={props.probe === true ? handleProbe : undefined}
+      >
+        <planeGeometry args={[grid.L, grid.H]} />
+      </mesh>
+
+      {/* 数据边框：四条细带拼成外框，四角互不重叠，避免共面闪烁 */}
+      {bars.map((bar) => (
+        <mesh
+          key={bar.key}
+          position={[bar.at[0], bar.at[1], 0]}
+          renderOrder={0}
+          castShadow={false}
+          receiveShadow={false}
+        >
+          <planeGeometry args={[bar.size[0], bar.size[1]]} />
+          <meshBasicMaterial color={BORDER_COLOR} side={THREE.DoubleSide} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
   );
 }

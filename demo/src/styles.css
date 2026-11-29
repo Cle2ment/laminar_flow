@@ -2,7 +2,8 @@
    不使用深色渐变、发光或装饰性动画。 */
 
 :root {
-  --bg: #f2f4f7;
+  /* 与场景 `scene.background` 一致，画布与页面之间不出现色块接缝 */
+  --bg: #edf0f4;
   --panel: #ffffff;
   --border: #d8dee6;
   --text: #1f2933;
@@ -63,15 +64,19 @@ body {
 
 .stage-title {
   margin: 0;
+  max-width: none;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .stage-meta {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
 }
 
 .stage-status {
@@ -461,6 +466,32 @@ body {
   color: #6b7280;
   font-size: 10.5px;
   line-height: 1.55;
+}
+
+/* ---------- 场景内 DOM 标注 ---------- */
+
+/* 下游截面标签：白底、1px 细边框、小字，只说明位置，不拦截鼠标。
+   透明度由 `Sections` 写在 drei `Html` 容器上，过渡 150 ms 线性。 */
+.section-label {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid #d6dbe3;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  color: #4b5563;
+  font-family: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-label[data-active="true"] {
+  border-color: #9aa4b1;
 }
 
 /* ---------- 窄屏：面板移到画布下方，整宽、不覆盖画布 ---------- */

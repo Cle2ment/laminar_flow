@@ -1,6 +1,7 @@
 /**
- * 固体障碍物：`0.01 × 0.01 × D_display` 长方体，灰色 + EdgesGeometry 描边。
+ * 固体障碍物：`0.01 × 0.01 × D_display` 直角长方体，石墨灰金属 + 描边。
  *
+ * 尺寸完全来自 `manifest.obstacle`（10 × 10 mm），不做倒角或圆角。
  * 场景坐标：X = x - L/2，Y = y - H/2，Z 居中。
  */
 
@@ -9,8 +10,8 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useDemoStore } from "../state/store";
 
-const OBSTACLE_COLOR = "#8A8F98";
-const EDGE_COLOR = "#5C6470";
+const OBSTACLE_COLOR = "#6B7483";
+const EDGE_COLOR = "#C9D1DB";
 
 export function Obstacle() {
   const data = useDemoStore((state) => state.data);
@@ -51,6 +52,8 @@ export function Obstacle() {
   return (
     <group position={[centerX, centerY, 0]}>
       <mesh
+        castShadow
+        receiveShadow
         onPointerDown={(event: ThreeEvent<PointerEvent>) => {
           event.stopPropagation();
           setProbe({
@@ -62,10 +65,20 @@ export function Obstacle() {
         }}
       >
         <boxGeometry args={[width, height, depth]} />
-        <meshStandardMaterial color={OBSTACLE_COLOR} roughness={0.55} metalness={0.05} />
+        <meshStandardMaterial
+          color={OBSTACLE_COLOR}
+          metalness={0.12}
+          roughness={0.55}
+          envMapIntensity={1.1}
+        />
       </mesh>
       <lineSegments geometry={geometry}>
-        <lineBasicMaterial color={EDGE_COLOR} />
+        <lineBasicMaterial
+          color={EDGE_COLOR}
+          transparent
+          opacity={0.55}
+          toneMapped={false}
+        />
       </lineSegments>
     </group>
   );
