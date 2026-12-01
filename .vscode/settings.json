@@ -32,7 +32,7 @@
   "latex-workshop.formatting.latexindent.path": "latexindent",
   "latex-workshop.formatting.latexindent.args": [
     "-c",
-    "%DIR%/",
+    "%DIR%/.latexindent-cruft",
     "-l=%DIR%/../latexindent.yaml",
     "%TMPFILE%"
   ],

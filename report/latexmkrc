@@ -1,0 +1,2 @@
+# latexmk -c 时一并删除 latexindent 生成的备份文件（按主文件名匹配）。
+$clean_ext .= ' bak bak0 bak1 bak2 bak3';

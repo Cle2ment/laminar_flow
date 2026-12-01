@@ -38,8 +38,10 @@
 在项目根目录执行：
 
 ```bash
-cd report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+cd report && bash build.sh
 ```
+
+`build.sh` 先运行 latexindent（备份与日志写入 `.latexindent-cruft/`），再用 latexmk 编译，最后删除辅助文件与该目录，`report/` 下不会残留 `*.bak*` 或 `indent.log`。
 
 也可以先进入 `report/` 后执行同一命令。`latexmk` 会自动进行多次编译，以生成目录、交叉引用和参考文献引用。输出文件为 `report/main.pdf`，由仓库中的源文件独立生成；该 PDF 不入库，需要时本地编译。
 
@@ -53,4 +55,4 @@ cd report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 若编译时报 `I can't write on file 'main.pdf'`，说明 PDF 正被外部阅读器占用；关闭该文件后重新运行 `latexmk` 即可。
 
-编译成功后可执行 `latexmk -c` 清理 `.aux`、`.log`、`.toc`、`.xdv` 等辅助文件，保留 `main.pdf`、`.tex`、`.bib` 和图件；构建失败时保留日志，便于定位错误。
+直接调用 `latexmk` 时，可用 `latexmk -c` 清理 `.aux`、`.log`、`.toc`、`.xdv` 等辅助文件（`latexmkrc` 已把 `*.bak*` 加入清理列表），保留 `main.pdf`、`.tex`、`.bib` 和图件；构建失败时保留日志，便于定位错误。

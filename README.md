@@ -86,11 +86,11 @@ latexindent -s -wd -l=../latexindent.yaml main.tex
 
 ## 报告与图件
 
-报告用 XeLaTeX 编译：
+报告用 XeLaTeX 编译，`build.sh` 会一并清理 latexindent 备份与日志：
 
 ```bash
 cd report
-latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+bash build.sh
 ```
 
 报告使用的图件、数值宏和绘图源码均在 `report/` 内，克隆后即可编译。绘图代码修改后，从 `code/` 运行：

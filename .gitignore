@@ -21,6 +21,7 @@ code/outputs/
 
 # Local-only report artifacts: member information and compiled PDF
 report/members.tex
+report/.latexindent-cruft/
 report/main.pdf
 githooks/local-forbidden.txt
 

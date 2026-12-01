@@ -48,14 +48,14 @@ uv run --project .. --extra dev ty check code/src code/tests
 
 # TeX
 cd ../report
-latexindent -s -wd -l=../latexindent.yaml main.tex
+latexindent -s -c .latexindent-cruft -l=../latexindent.yaml main.tex
 ```
 
 - Python：Ruff，88 列、4 空格、双引号、LF。
 - TeX：latexindent，2 空格，不自动改写断行。
 - 不使用 Black、Prettier 格式化 Python/TeX。
 - 不格式化 `code/outputs/report_values.tex` 等生成文件。
-- 清理 latexindent 生成的 `.bak*` 和 `indent.log`。
+- `latexindent` 的备份与日志统一写入 `report/.latexindent-cruft/`（不入库）；`report/build.sh` 在编译结束后删除该目录，`latexmk -c` 也会清理主文件的 `*.bak*`。
 
 ## 测试、计算与报告
 
@@ -68,7 +68,7 @@ uv run square-flow
 uv run python ../report/figures/code/reproduce_figures.py
 
 cd ../report
-latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+bash build.sh
 ```
 
 无 uv 时，在 `code/` 执行 `python -m pip install -e ".[dev]"`，再使用 `ruff`、`pytest` 和 `square-flow`。
