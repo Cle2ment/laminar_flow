@@ -80,10 +80,6 @@ latexindent -s -wd -l=../latexindent.yaml main.tex
 - `ty.toml`
 - `latexindent.yaml`
 
-## 隐私与推送守卫
-
-封面成员信息放在 `report/members.tex`，该文件与编译出的 `report/main.pdf` 都不入库；缺少 `members.tex` 时封面显示占位行，报告仍可编译。`githooks/pre-commit` 与 `githooks/pre-push` 会在提交或推送阶段拒绝这些文件，以及 `githooks/local-forbidden.txt` 中列出的字符串。
-
 ## 报告与图件
 
 报告用 XeLaTeX 编译，`build.sh` 会一并清理 latexindent 备份与日志：
