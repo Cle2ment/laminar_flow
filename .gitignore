@@ -43,9 +43,8 @@ githooks/local-forbidden.txt
 *.bak*
 .mineru-service.lock
 
-# Shared VS Code settings are tracked despite the user's global ignore rule
-!.vscode/
-!.vscode/**
+# Editor-specific settings stay local; the project is editor-agnostic
+.vscode/
 
 # QA diagnostic overlays are not paper figures
 report/figures/qa/*.collision-audit.pdf
