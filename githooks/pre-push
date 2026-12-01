@@ -1,0 +1,29 @@
+#!/bin/sh
+# 推送守卫：拒绝把成员信息或编译出的 PDF 推到远端。
+# 只做检查，不改写内容；需要保密的内容应放在不入库的本地文件中。
+set -eu
+
+zero=0000000000000000000000000000000000000000
+root=$(git rev-parse --show-toplevel)
+patterns="$root/githooks/local-forbidden.txt"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then
+    range="$local_sha --not --remotes"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+  for commit in $(git rev-list $range); do
+    if git diff-tree --no-commit-id --name-only -r "$commit" | grep -Eq '^(report/main\.pdf|report/members\.tex)$'; then
+      echo "pre-push: 拒绝推送 $commit：包含 report/main.pdf 或 report/members.tex" >&2
+      exit 1
+    fi
+    if [ -f "$patterns" ]; then
+      if git grep -q -I -F -f "$patterns" "$commit" -- 2>/dev/null; then
+        echo "pre-push: 拒绝推送 $commit：检测到个人信息" >&2
+        exit 1
+      fi
+    fi
+  done
+done

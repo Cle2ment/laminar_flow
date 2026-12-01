@@ -19,7 +19,10 @@ dist/
 # Reproducible numerical outputs
 code/outputs/
 
-# Compiled report PDF is tracked (see AGENTS.md)
+# Local-only report artifacts: member information and compiled PDF
+report/members.tex
+report/main.pdf
+githooks/local-forbidden.txt
 
 # LaTeX transient files, ignored at any depth
 *.aux

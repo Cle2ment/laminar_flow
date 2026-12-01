@@ -41,13 +41,15 @@
 cd report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-也可以先进入 `report/` 后执行同一命令。`latexmk` 会自动进行多次编译，以生成目录、交叉引用和参考文献引用。输出文件为 `report/main.pdf`，可由仓库中的源文件独立生成；编译好的 PDF 也随仓库提供，便于直接阅读。
+也可以先进入 `report/` 后执行同一命令。`latexmk` 会自动进行多次编译，以生成目录、交叉引用和参考文献引用。输出文件为 `report/main.pdf`，由仓库中的源文件独立生成；该 PDF 不入库，需要时本地编译。
 
 仓库已包含编译所需的 `report_values.tex` 和全部图件，不依赖运行输出目录。编译后检查未解析引用、Overfull/Underfull、纯浮动页、页底孤立标题和图表分页，不用缩小正文或图题字体解决版面问题。
 
 ## 编译说明
 
 本报告使用 `fontspec` 和 Windows 中文字体，必须使用 **XeLaTeX**，不能用 pdfLaTeX。
+
+封面成员信息来自 `report/members.tex`（不入库）。首次编译前执行 `cp members.example.tex members.tex` 并填写；缺少该文件时封面显示占位行，不影响编译。
 
 若编译时报 `I can't write on file 'main.pdf'`，说明 PDF 正被外部阅读器占用；关闭该文件后重新运行 `latexmk` 即可。
 

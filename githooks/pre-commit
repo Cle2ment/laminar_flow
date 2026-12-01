@@ -1,0 +1,18 @@
+#!/bin/sh
+# 提交守卫：在提交阶段就拦住成员信息与编译出的 PDF。
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+patterns="$root/githooks/local-forbidden.txt"
+
+if git diff --cached --name-only | grep -Eq '^(report/main\.pdf|report/members\.tex)$'; then
+  echo "pre-commit: 拒绝提交 report/main.pdf 或 report/members.tex" >&2
+  exit 1
+fi
+
+if [ -f "$patterns" ]; then
+  if git diff --cached -U0 --no-color | grep -F -f "$patterns" >/dev/null 2>&1; then
+    echo "pre-commit: 暂存内容含个人信息，请改用 report/members.tex" >&2
+    exit 1
+  fi
+fi

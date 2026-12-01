@@ -18,6 +18,7 @@
 │   ├── research/                          # 文献证据与核验记录
 │   └── figures/                           # 正式图件、绘图源码快照与复现脚本
 ├── demo/                                  # Three.js 交互演示，数据由脚本导出
+├── githooks/                              # 提交与推送守卫（需手动启用）
 ├── ruff.toml                              # Python 格式与 lint
 ├── ty.toml                                # ty 类型检查配置
 ├── latexindent.yaml                       # TeX 格式规则
@@ -27,7 +28,7 @@
 └── AGENTS.md
 ```
 
-仓库直接提供运行所需的代码、输入数据、报告源文件、数值宏、全部矢量图件和编译好的 `report/main.pdf`。数值输出与 PDF 均可由命令在本地重建，协作者不需要预先存在其他构建产物。
+仓库直接提供运行所需的代码、输入数据、报告源文件、数值宏和全部矢量图件。数值输出与 PDF 均可由命令在本地重建，协作者不需要预先存在其他构建产物。
 
 ## 快速开始
 
@@ -78,6 +79,10 @@ latexindent -s -wd -l=../latexindent.yaml main.tex
 - `ruff.toml`
 - `ty.toml`
 - `latexindent.yaml`
+
+## 隐私与推送守卫
+
+封面成员信息放在 `report/members.tex`，该文件与编译出的 `report/main.pdf` 都不入库；缺少 `members.tex` 时封面显示占位行，报告仍可编译。`githooks/pre-commit` 与 `githooks/pre-push` 会在提交或推送阶段拒绝这些文件，以及 `githooks/local-forbidden.txt` 中列出的字符串。
 
 ## 报告与图件
 
