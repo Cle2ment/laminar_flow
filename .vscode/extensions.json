@@ -1,9 +1,0 @@
-{
-  "recommendations": [
-    "charliermarsh.ruff",
-    "editorconfig.editorconfig",
-    "james-yu.latex-workshop",
-    "astral-sh.ty",
-    "ms-python.python"
-  ]
-}
