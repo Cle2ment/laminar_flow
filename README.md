@@ -126,15 +126,6 @@ npm install
 npm run dev        # http://127.0.0.1:5273/
 ```
 
-构建产物有两种：
-
-| 命令 | 产物 | 用途 |
-| --- | --- | --- |
-| `npm run build` | `demo/dist/` | 外部 JS/CSS 与 sourcemap，便于调试；用 `npm run preview` 经 HTTP 查看 |
-| `npm run build:single` | `demo/dist-single/index.html` | 单文件，双击即开，可直接发给别人 |
-
-`dist/index.html` 不能双击：`file://` 下外链脚本会被 CORS 拦掉，页面会是白屏。交互说明与已知限制见 `demo/README.md`。上方动画由 `demo/scripts/capture_showcase.mjs` 逐帧渲染后合成，不依赖录屏。
-
 ## 验证原则
 
 测试覆盖输入形状、流固掩码、迎风系数、边界、求解和后处理。真实算例同时检查温度界、矩阵残差、四壁热量求和与全域能量闭合。离散能量闭合不证明网格无关、高阶精度或实验正确性；当前只有一套网格，报告据此明确讨论数值耗散和网格分辨率限制。
