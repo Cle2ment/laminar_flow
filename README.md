@@ -101,6 +101,16 @@ uv run python ../report/figures/code/reproduce_figures.py
 
 该脚本重算算例、同步 PDF/PNG、绘图源码快照、QA 记录和哈希清单。报告字体与编译依赖见 `report/README.md`。
 
+## 报告预览
+
+<p align="center">
+  <img src="docs/report-page-7.png" width="32%" alt="第 7 页：流固掩码、速度场与温度场">
+  <img src="docs/report-page-9.png" width="32%" alt="第 9 页：四壁局部热流与换热参数">
+  <img src="docs/report-page-12.png" width="32%" alt="第 12 页：佩克莱数分布与结论">
+</p>
+
+<p align="center"><sub>第 7、9、12 页：图 2–7、壁面热流与误差讨论；页码按页脚，完整 PDF 由 <code>report/</code> 源码本地编译。</sub></p>
+
 ## 三维演示
 
 ![三维演示：给定速度场、稳态温度场与四壁热流的交互视图](docs/demo.gif)
