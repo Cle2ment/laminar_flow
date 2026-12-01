@@ -18,7 +18,6 @@
 │   ├── research/                          # 文献证据与核验记录
 │   └── figures/                           # 正式图件、绘图源码快照与复现脚本
 ├── demo/                                  # Three.js 交互演示，数据由脚本导出
-├── .vscode/                               # 共享 VS Code 配置
 ├── ruff.toml                              # Python 格式与 lint
 ├── ty.toml                                # ty 类型检查配置
 ├── latexindent.yaml                       # TeX 格式规则
@@ -28,7 +27,7 @@
 └── AGENTS.md
 ```
 
-仓库直接提供运行所需的代码、输入数据、报告源文件、数值宏和全部矢量图件。数值输出与最终 PDF 由命令在本地生成，协作者不需要预先存在任何构建产物。
+仓库直接提供运行所需的代码、输入数据、报告源文件、数值宏、全部矢量图件和编译好的 `report/main.pdf`。数值输出与 PDF 均可由命令在本地重建，协作者不需要预先存在其他构建产物。
 
 ## 快速开始
 
@@ -52,17 +51,13 @@ pytest
 
 运行求解器会在本地生成 `code/outputs/`，其中包含温度 NPZ、汇总 JSON、四壁热流 CSV、报告数值宏和七幅图。该目录可由输入数据完全重建，不需要从其他协作者获取。所有换热量按单位深度计算，单位为 `W/m`。
 
-## VS Code
+## 开发环境
 
-在仓库根目录执行 `code .`，使用根级 `.vscode/settings.json`。配置包含：
+项目不绑定编辑器，所有检查都通过命令行完成：
 
-- Python 解释器：`code/.venv`
-- ty 语言服务与类型检查（`code/src`、`code/tests`）
-- pytest 工作目录：`code/`
-- Ruff 保存时格式化
-- LaTeX Workshop 的 XeLaTeX recipe、latexindent 和成功构建后自动清理
-
-不需要单独的多根 workspace 文件。
+- Python 3.12 或更新版本，依赖由 uv 管理；
+- Node.js 20 或更新版本（仅 `demo/` 需要）；
+- TeX Live：XeLaTeX、latexmk、latexindent。
 
 ## 格式化
 

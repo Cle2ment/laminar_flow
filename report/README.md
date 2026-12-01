@@ -41,14 +41,14 @@
 cd report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-也可以先进入 `report/` 后执行同一命令。`latexmk` 会自动进行多次编译，以生成目录、交叉引用和参考文献引用。输出文件为 `report/main.pdf`，可由仓库中的源文件独立生成。
+也可以先进入 `report/` 后执行同一命令。`latexmk` 会自动进行多次编译，以生成目录、交叉引用和参考文献引用。输出文件为 `report/main.pdf`，可由仓库中的源文件独立生成；编译好的 PDF 也随仓库提供，便于直接阅读。
 
 仓库已包含编译所需的 `report_values.tex` 和全部图件，不依赖运行输出目录。编译后检查未解析引用、Overfull/Underfull、纯浮动页、页底孤立标题和图表分页，不用缩小正文或图题字体解决版面问题。
 
-## VS Code 编译
+## 编译说明
 
-本报告使用 `fontspec` 和 Windows 中文字体，必须使用 **XeLaTeX**，不能用 pdfLaTeX。`main.tex` 首行已加入 `% !LW recipe = latexmk (xelatex)`，仓库根目录 `.vscode/settings.json` 也固定了该 recipe。
+本报告使用 `fontspec` 和 Windows 中文字体，必须使用 **XeLaTeX**，不能用 pdfLaTeX。
 
-若编译时报 `I can't write on file 'main.pdf'`，说明 PDF 正被 WPS、Acrobat 等外部阅读器占用。关闭该 PDF，或使用 VS Code 内置 PDF 标签页查看，再重新运行 `LaTeX Workshop: Build LaTeX project`。
+若编译时报 `I can't write on file 'main.pdf'`，说明 PDF 正被外部阅读器占用；关闭该文件后重新运行 `latexmk` 即可。
 
-编译成功后 LaTeX Workshop 会自动执行 `latexmk -c`，删除 `.aux`、`.log`、`.toc`、`.xdv` 等辅助文件，同时保留 `main.pdf`、`.tex`、`.bib` 和图件。构建失败时保留日志，便于定位错误。
+编译成功后可执行 `latexmk -c` 清理 `.aux`、`.log`、`.toc`、`.xdv` 等辅助文件，保留 `main.pdf`、`.tex`、`.bib` 和图件；构建失败时保留日志，便于定位错误。

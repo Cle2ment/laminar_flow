@@ -7,12 +7,12 @@
 - 发布分支为 `master`，上游为 `origin/master`。
 - `code/data/given_flow_distribution.npz` 是只读原始输入，不得修改。
 - `code/outputs/` 是重算生成目录，不提交，也不手工编辑。
-- `report/main.tex`、`report/report_values.tex`、`report/figures/` 和报告源码随仓库同步；`report/main.pdf` 是本地编译产物，由 Git 忽略。
+- `report/main.tex`、`report/report_values.tex`、`report/figures/`、报告源码与编译好的 `report/main.pdf` 随仓库同步；重编译后一并提交 PDF。
 - `report/figures/code/` 是绘图源码快照；修改绘图后必须运行复现脚本同步。
 - `demo/` 是 Three.js 静态演示；`demo/public/data/`、`demo/node_modules/`、`demo/dist/`、`demo/dist-single/`、`demo/.generated/` 均为生成物，不提交，数据由 `demo/scripts/export_data.py` 重建。
 - 不在源码、配置或文档中写入个人绝对目录。字体通过 `LOCALAPPDATA` 环境变量定位，并提供 Fandol 回退。
 
-## 开发环境与编辑器
+## 开发环境
 
 在 `code/` 执行：
 
@@ -20,13 +20,7 @@
 uv sync --extra dev
 ```
 
-VS Code 从仓库根目录打开：
-
-```bash
-code .
-```
-
-根级 `.vscode/settings.json` 固定 Python 解释器、`src/` 导入路径、pytest、Ruff 和 LaTeX Workshop。不要用个人全局格式化器覆盖项目规则。
+演示前端需要 Node.js 20 或更新版本；报告需要 XeLaTeX、latexmk 与 latexindent。仓库不绑定编辑器，全部检查均通过命令行运行。
 
 ## 格式化与静态检查
 
@@ -109,7 +103,7 @@ npx tsc --noEmit
 ## 提交与结果解释
 
 - 提交前运行相关检查，功能、格式化、图件和文档保持清晰的原子改动。
-- 不添加课程任务书/模板等外部参考文件；不提交 `code/outputs/`、`report/main.pdf`、`.venv/`、缓存、临时文件或 LaTeX 辅助文件。
+- 不添加课程任务书/模板等外部参考文件；不提交 `code/outputs/`、`.venv/`、缓存、临时文件或 LaTeX 辅助文件。
 - 演示的 `node_modules/`、`public/data/`、`dist/`、`dist-single/`、`.generated/` 一律不提交。
 - 离散能量守恒不证明网格无关或高阶精度。当前只有一套网格，不得宣称网格无关解。
 - 讨论精度时明确一阶迎风数值耗散、近壁半网格温差近似及固定二维流场的限制。

@@ -19,8 +19,7 @@ dist/
 # Reproducible numerical outputs
 code/outputs/
 
-# Locally compiled PDF; report sources and figure PDFs remain tracked
-report/main.pdf
+# Compiled report PDF is tracked (see AGENTS.md)
 
 # LaTeX transient files, ignored at any depth
 *.aux
